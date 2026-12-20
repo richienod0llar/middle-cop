@@ -55,6 +55,9 @@ review-record/          how the paper was made, stage by stage
   3b-re-review/           verification review of the first revision
   4-revisions/            responses to reviewers, revision scripts, earlier drafts
   4.5-final-integrity-check/  final audit (three rounds to pass)
+submission/             JASSS submission kit (see submission/SUBMISSION.md)
+  jasss/                  paper in the JASSS template, anonymised and full PDFs, figures, build script
+  comses/                 CoMSES Net model package and ODD
 essay/                  the original two-page essay the project started from
 PROCESS_RECORD.md       one-page summary of the process and its limits
 requirements.txt        pinned Python package versions
