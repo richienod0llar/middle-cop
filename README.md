@@ -103,4 +103,9 @@ Samdhani, R. (2026). *Will the Real Cop Please Stand Up? A Formal and
 Agent-Based Theory of the Middle Cop*. Manuscript. A DOI for the archived code
 release will be added here.
 
-License: not yet specified.
+## License
+
+- **Code** (`code/`, and the scripts in `paper/refs/` and `review-record/`): [MIT](LICENSE).
+- **Everything else** (the paper, figures, results data, review record, essay): [CC BY 4.0](LICENSE-CC-BY-4.0). You may share and adapt it with credit to the author.
+
+Short quotations from published works in these files belong to their rights holders and are not covered by either license.
