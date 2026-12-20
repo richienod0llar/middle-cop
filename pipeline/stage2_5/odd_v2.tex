@@ -1,0 +1,44 @@
+\section{ODD description of the agent-based model and experiment parameters}\label{app:odd}
+% =====================================================================
+
+\paragraph{Purpose and patterns.} The model asks which analytic conclusions survive non-additive trust dynamics and a developing target, and under which conditions a middle-cop rule does better than a fixed role. Patterns used to evaluate it: the best fixed role should be set by the co-actor's mean stance (Proposition~\ref{prop:value}); variability without diagnosis should not help \citep{cheng2014}; two balanced caregivers should do better than compensation \citep{simons2007}.
+
+\paragraph{Entities, state variables and scales.} Three agents: the younger sibling (stress $z_t\in[0,2]$, competence $q_t\in[0,1]$, trust in the friend $\text{trust}_t\in[0,1]$), the elder sibling (stance $(s_e,c_e)$) and the friend (stance $(s_f,c_f)\in[0,1.2]^2$; running estimates of the residual's mean and variance). Time is discrete; one period is an interaction episode; runs last 600 periods.
+
+\paragraph{Process overview and scheduling.} Each period: (1) the target's need is computed as $s^\ast=0.4+z_t$, $c^\ast=0.3+0.9q_t$; (2) the elder chooses a stance: warm days $s_e=0.9+\epsilon$, $c_e=0.1+\epsilon$; stern days (probability $0.15$) $s_e=0.2+\epsilon$, $c_e=0.9+\epsilon$; balanced variant $s_e=c_e=0.55+\epsilon$, with independent $\epsilon\sim N(0,0.1^2)$ in every case; (3) the friend observes the residual $(s^\ast-s_e,c^\ast-c_e)$ plus Gaussian noise with standard deviation $0.15$ on each axis and chooses a stance by its policy; (4) totals are formed, $S=s_e+s_f$ and $C=c_e+c_f$, or $C=c_e+\text{trust}_t\,c_f$ in the trust condition; (5) the target updates: $\Delta q=0.02\,e^{-(C-c^\ast)^2/0.08}(1-q)-0.004q$, and $z_{t+1}=0.85z_t+0.15[\max(s^\ast-S,0)+\max(C-c^\ast,0)]+0.3\cdot\mathbf{1}\{\text{setback}\}$ with setback probability $0.05$, both clipped to their ranges; (6) in the trust condition, trust updates as $\Delta\text{trust}=0.03\,s_f(1-\text{trust})-p\,\lVert x_t-x_{t-1}\rVert_1\,\text{trust}$, with penalty $p=0.05$ in the main runs.
+
+\paragraph{Design concepts.} \emph{Sensing:} the friend senses need and the elder's stance with noise. \emph{Adaptation:} the naive rule supplies the observed residual, clipped to $[0,1.2]$. The wise rule keeps an exponentially weighted estimate $\hat m$ of the residual (weight $0.05$) and of its variance $\hat\sigma^2$ (computed from deviations from the previous $\hat m$, minus the known noise variance), supplies $\hat m+k(\text{reading}-\hat m)$ with $k=\hat\sigma^2/(\hat\sigma^2+0.15^2)$ on each axis, ignores changes smaller than a band $u=0.1$ on an axis, and, in the trust condition, applies a warmth floor of $0.2$ and divides its intended challenge by $\max(\text{trust},0.5)$. These parameters were set a priori and are illustrative. The wise rule was revised once during development, after an earlier version without the floors performed poorly; it was not tuned further. \emph{Stochasticity:} elder moods, elder noise, observation noise and setbacks. \emph{Observation:} mean unmet-need loss $(S-s^\ast)^2+(C-c^\ast)^2$ per period, final competence, final trust, and the rate of stance changes larger than $0.3$ in $L_1$ norm.
+
+\paragraph{Initialisation.} $z_0=0.5$, $q_0=0.2$, $\text{trust}_0=0.5$ (varied in the sensitivity analysis). Fixed policies start at their own stance; adaptive policies start at $(0.4,0.4)$ with $\hat m=(0,0.5)$ and $\hat\sigma^2=(0.1,0.1)$.
+
+\paragraph{Best fixed stance.} For each condition, every stance on the grid $\{0,0.1,\dots,1.2\}^2$ is run for 30 replications of 300 periods, and the stance with the lowest mean loss is then evaluated with fresh replications like every other policy. For the initial-trust sensitivity analysis the search uses 20 replications per grid point.
+
+\paragraph{Experiments and sensitivity.} Main runs: 2 conditions (additive, trust) $\times$ 7 friend policies $\times$ 200 replications, plus controls (matched input with the warm elder; balanced elder with blend, naive and wise rules), 200 replications each. Sensitivity analyses (trust condition): trust penalty $p\in\{0,0.02,0.05,0.1,0.2\}$ for all policies (80 replications each); initial trust $\text{trust}_0\in\{0.3,0.5,0.8,1.0\}$ with the best fixed stance re-optimised for each value (100 replications each); band $u\in\{0.1,0.3,0.5,0.8\}$ at $p\in\{0,0.05,0.2\}$ for the wise rule (80 replications each). Table~\ref{tab:sens} reports the main sensitivity results.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Sensitivity analyses in the trust condition: mean loss / final competence.}
+\label{tab:sens}
+\begin{tabular}{lccccc}
+\toprule
+& Bad cop & Best fixed & Naive rule & Wise rule & Best fixed stance\\
+\midrule
+Initial trust $0.3$ & \GTzThreeBadLoss{} / \GTzThreeBadComp & \GTzThreeBestFixedLoss{} / \GTzThreeBestFixedComp & \GTzThreeNaiveLoss{} / \GTzThreeNaiveComp & \GTzThreeWiseLoss{} / \GTzThreeWiseComp & \GTzThreeBFStance\\
+Initial trust $0.5$ & \GTzFiveBadLoss{} / \GTzFiveBadComp & \GTzFiveBestFixedLoss{} / \GTzFiveBestFixedComp & \GTzFiveNaiveLoss{} / \GTzFiveNaiveComp & \GTzFiveWiseLoss{} / \GTzFiveWiseComp & \GTzFiveBFStance\\
+Initial trust $0.8$ & \GTzEightBadLoss{} / \GTzEightBadComp & \GTzEightBestFixedLoss{} / \GTzEightBestFixedComp & \GTzEightNaiveLoss{} / \GTzEightNaiveComp & \GTzEightWiseLoss{} / \GTzEightWiseComp & \GTzEightBFStance\\
+Initial trust $1.0$ & \GTzTenBadLoss{} / \GTzTenBadComp & \GTzTenBestFixedLoss{} / \GTzTenBestFixedComp & \GTzTenNaiveLoss{} / \GTzTenNaiveComp & \GTzTenWiseLoss{} / \GTzTenWiseComp & \GTzTenBFStance\\
+\midrule
+Penalty $p=0$ & \GPenZeroBadLoss{} / \GPenZeroBadComp & \GPenZeroBestFixedLoss{} / \GPenZeroBestFixedComp & \GPenZeroNaiveLoss{} / \GPenZeroNaiveComp & \GPenZeroWiseLoss{} / \GPenZeroWiseComp & \\
+Penalty $p=0.02$ & \GPenTwoBadLoss{} / \GPenTwoBadComp & \GPenTwoBestFixedLoss{} / \GPenTwoBestFixedComp & \GPenTwoNaiveLoss{} / \GPenTwoNaiveComp & \GPenTwoWiseLoss{} / \GPenTwoWiseComp & \\
+Penalty $p=0.05$ & \GPenFiveBadLoss{} / \GPenFiveBadComp & \GPenFiveBestFixedLoss{} / \GPenFiveBestFixedComp & \GPenFiveNaiveLoss{} / \GPenFiveNaiveComp & \GPenFiveWiseLoss{} / \GPenFiveWiseComp & \\
+Penalty $p=0.1$ & \GPenTenBadLoss{} / \GPenTenBadComp & \GPenTenBestFixedLoss{} / \GPenTenBestFixedComp & \GPenTenNaiveLoss{} / \GPenTenNaiveComp & \GPenTenWiseLoss{} / \GPenTenWiseComp & \\
+Penalty $p=0.2$ & \GPenTwentyBadLoss{} / \GPenTwentyBadComp & \GPenTwentyBestFixedLoss{} / \GPenTwentyBestFixedComp & \GPenTwentyNaiveLoss{} / \GPenTwentyNaiveComp & \GPenTwentyWiseLoss{} / \GPenTwentyWiseComp & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Wise-rule band at $p=0.05$: bands of $0.1$, $0.3$, $0.5$ and $0.8$ give loss \GBandFiveOneLoss, \GBandFiveThreeLoss, \GBandFiveFiveLoss{} and \GBandFiveEightLoss{} and competence \GBandFiveOneComp, \GBandFiveThreeComp, \GBandFiveFiveComp{} and \GBandFiveEightComp.
+
+\paragraph{Analytic experiments.} All experiments use fixed seeds (one per experiment, so that changing one cannot change another). \emph{A:} $\theta_t\sim N(\mu,\sigma^2I)$ with $\mu=(1,1)$, $\sigma=1$; $b_t=m_b+\gamma(\theta_t-\mu)+\eta_t$ with $m_b=(1.2,0.2)$, $\eta_t\sim N(0,0.5^2I)$; $\gamma\in\{-1,-0.75,\dots,2\}$; good cop $(0.8,0)$, bad cop $(0,0.8)$; the random switcher chooses between them with probability $1/2$ each period; 200 replications of 2{,}000 periods. \emph{B:} scalar residual with $\sigma=1$; $\tau/\sigma\in\{0,0.25,\dots,3\}$; 200 replications of 2{,}000 periods. \emph{C:} trajectories use a fixed need ($\theta=1$, initial stances zero) over 12 periods; the gain sweep uses a random-walk need with step variance $q=0.1$, 600 periods with the first 100 discarded, 60 replications; the comparison of remedies uses 200 periods with the first 50 discarded, 60 replications, and reports medians. \emph{D:} 400{,}000 standard normal draws, 200 Lloyd iterations. \emph{E:} AR(1) residual with unit stationary variance, $a=1$, thresholds $u\in\{0,0.1,\dots,2.5\}$, 1{,}500 periods, 40 replications. \emph{F:} $m\sim U([-2,2]^2)$, $\Sigma_r=I$, $x_1=0$, 60 replications per horizon. \emph{H:} $\sigma^2=1$, $\tau^2\in\{0.25,1,2,4\}$, $n=1,\dots,8$, 200 replications of 2{,}000 periods. \emph{I:} $k=0.3$, $\tau=0.3$, $\theta=1$, $a_1=a_2=0$, initial stances $(0.5,0.5)$, $\lambda\in\{0,0.02\}$, 200 replications of 2{,}000 periods.
+

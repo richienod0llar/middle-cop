@@ -1,0 +1,64 @@
+\section{Results II: an agent-based family scenario}\label{sec:results2}
+% =====================================================================
+
+The propositions rely on an additive, quadratic world. Real relationships are not additive: firmness from someone the target does not trust may not land at all, and frequent changes of stance may themselves erode trust. To see which conclusions survive, we built an agent-based model of the sibling example. Appendix~\ref{app:odd} documents it with the ODD protocol \citep{grimm2006,grimm2010,grimm2020}, the standard documentation format for agent-based models \citep{railsback2019}; on agent-based models as generative explanations see \citet{epstein1999,epstein2008}.
+
+\subsection{Design}
+
+The \emph{younger sibling} (target) has a stress level $z_t$ and a competence $q_t\in[0,1]$. Its need is support $s^\ast_t=0.4+z_t$ and challenge $c^\ast_t=0.3+0.9q_t$: a stressed target needs more support, and a more able target needs more stretch. The \emph{elder sibling} is warm, supplying support around $0.9$ and challenge around $0.1$, but on a random $15\%$ of days is stern (support around $0.2$, challenge around $0.9$). The \emph{friend} (focal agent) observes the residual with noise (standard deviation $0.15$) and chooses a stance by one of the policies below. Competence grows when total challenge is close to need, a stylised zone of proximal development, and stress rises when support falls short or challenge overshoots, plus occasional setbacks.
+
+In the \emph{trust} condition, the friend's challenge lands only in proportion to the target's trust in the friend, $C=c_e+\text{trust}_t\cdot c_f$. Trust grows with the warmth the friend supplies and falls with abrupt changes in the friend's stance (penalty $p=0.05$ per unit of change in the main runs). In the \emph{additive} condition, trust plays no role.
+
+We compare the friend's policies. \emph{Fixed} policies: good cop $(0.8,0)$, bad cop $(0,0.8)$, balanced blend $(0.4,0.4)$, and the \emph{best fixed} stance, the single stance with the lowest loss found by a grid search over $[0,1.2]^2$ in steps of $0.1$ (a deliberately optimistic benchmark for the fixed role, since it is chosen with hindsight). \emph{Controls}: a \emph{random switcher}, which alternates between good and bad cop at random, and \emph{matched input}, which supplies the same total amount as the naive middle cop but split evenly between support and challenge, so that it adds input without complementing. \emph{Middle-cop rules}: the \emph{naive} rule supplies the observed residual; the \emph{wise} rule adds the three corrections the propositions recommend, with parameters set a priori and illustrative rather than derived: a calibrated gain around a running estimate of the residual (Proposition~\ref{prop:noise}), a band of inaction of $0.1$ (Proposition~\ref{prop:band}), and, in the trust condition, a warmth floor of $0.2$ and an aim at \emph{effective} rather than nominal challenge. As a benchmark we also replace the warm elder with a \emph{balanced} elder (support and challenge both around $0.55$). Each condition runs for 600 periods with 200 replications.
+
+\subsection{Findings}
+
+Table~\ref{tab:abm} and Figure~\ref{fig:G} report the main results; Appendix~\ref{app:odd} reports sensitivity analyses over the trust penalty, the initial trust and the wise rule's band.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Agent-based family scenario: mean unmet-need loss per period and the younger sibling's final competence (200 replications; 95\% confidence half-widths are at most \GHalfLoss{} for loss and \GHalfComp{} for competence). The best fixed stance is \GAddBFStance{} in the additive condition and \GTrBFStance{} in the trust condition.}
+\label{tab:abm}
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{Additive} & \multicolumn{2}{c}{Challenge needs trust}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Elder & Friend's policy & Loss & Competence & Loss & Competence\\
+\midrule
+Warm, moody & Good cop & \GAddGoodLoss & \GAddGoodComp & \GTrGoodLoss & \GTrGoodComp\\
+ & Bad cop & \GAddBadLoss & \GAddBadComp & \GTrBadLoss & \GTrBadComp\\
+ & Balanced blend & \GAddBlendLoss & \GAddBlendComp & \GTrBlendLoss & \GTrBlendComp\\
+ & Best fixed stance & \GAddBestFixedLoss & \GAddBestFixedComp & \textbf{\GTrBestFixedLoss} & \textbf{\GTrBestFixedComp}\\
+ & Random switcher & \GAddRandomLoss & \GAddRandomComp & \GTrRandomLoss & \GTrRandomComp\\
+ & Matched input & \GAddMatchedLoss & \GAddMatchedComp & \GTrMatchedLoss & \GTrMatchedComp\\
+ & Naive middle cop & \GAddNaiveLoss & \GAddNaiveComp & \GTrNaiveLoss & \GTrNaiveComp\\
+ & Wise middle cop & \textbf{\GAddWiseLoss} & \textbf{\GAddWiseComp} & \GTrWiseLoss & \GTrWiseComp\\
+\midrule
+Balanced & Balanced blend & \GAddBalBlendLoss & \GAddBalBlendComp & \GTrBalBlendLoss & \GTrBalBlendComp\\
+ & Naive middle cop & \GAddBalNaiveLoss & \GAddBalNaiveComp & \GTrBalNaiveLoss & \GTrBalNaiveComp\\
+ & Wise middle cop & \textbf{\GAddBalWiseLoss} & \textbf{\GAddBalWiseComp} & \textbf{\GTrBalWiseLoss} & \textbf{\GTrBalWiseComp}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/G_sibling_abm.pdf}
+\caption{Agent-based family scenario with a warm, occasionally stern elder sibling. Left: mean unmet-need loss. Right: younger sibling's final competence. Error bars are 95\% confidence intervals.}
+\label{fig:G}
+\end{figure}
+
+\paragraph{1. Without trust dynamics, complementing beats every fixed role.} In the additive condition the wise middle cop's loss (\GAddWiseLoss) is roughly half that of the best fixed stance found with hindsight (\GAddBestFixedLoss), and it produces the highest competence (\GAddWiseComp{} against \GAddBestFixedComp). The matched-input control, which supplies the same amount without complementing, does no better than a fixed blend (\GAddMatchedLoss). The random switcher is worse than the best fixed stance on loss (\GAddRandomLoss), though better than the good cop. What matters is supplying the \emph{right} thing, not more things or different things.
+
+\paragraph{2. The best fixed role is set by the co-actor.} Next to a warm elder, the best fixed stance is \GAddBFStance: pure challenge and no support. The bad cop is far better than the good cop (\GAddBadLoss{} against \GAddGoodLoss), as Proposition~\ref{prop:value} predicts, but magnitude matters as well as direction: the fixed bad cop's challenge of $0.8$ overshoots, so even the blend has a lower loss (\GAddBlendLoss). The friend in the sibling example is right to be firm most of the time, and not too firm.
+
+\paragraph{3. When challenge needs trust, the implemented rules lose to a consistent stance.} In the trust condition the naive rule changes stance often, loses the target's trust (final trust \GTrNaiveTrust) and with it the ability to challenge; competence falls to \GTrNaiveComp. The wise rule keeps more trust (\GTrWiseTrust) and reaches competence \GTrWiseComp, but the best fixed stance does better on both measures (loss \GTrBestFixedLoss, competence \GTrBestFixedComp). Two features of this comparison need stating. The fixed stances that supply no warmth leave trust at its initial value, so their nominal challenge is scaled down by that value; the fixed bad cop's apparent success with a low loss (\GTrBadLoss) comes from this scaling, not from consistency as such. To check that the conclusion does not depend on the initial trust, we varied it from $0.3$ to $1.0$: at every value the best fixed stance beat both rules on loss and on competence (Appendix~\ref{app:odd}). When initial trust is low ($0.3$), the best fixed stance includes a little warmth, \GTzThreeBFStance, which builds trust to \GTzThreeBestFixedTrust{} and reaches competence \GTzThreeBestFixedComp: a consistent \emph{warm bad cop}. The rule's signature move, turning warm on the elder's stern days, is what a trust-sensitive relationship punishes; here the value it adds is smaller than the trust it costs.
+
+\paragraph{4. The balance tips with the cost of switching.} With no trust penalty, the naive rule beats the best fixed stance on both loss (\GPenZeroNaiveLoss{} against \GPenZeroBestFixedLoss) and competence (\GPenZeroNaiveComp{} against \GPenZeroBestFixedComp), and the wise rule reaches the highest competence (\GPenZeroWiseComp) at a higher loss (\GPenZeroWiseLoss). At a penalty of $0.02$ the wise rule still produces higher competence than the best fixed stance (\GPenTwoWiseComp{} against \GPenTwoBestFixedComp) at a higher loss. From $0.05$ upward the best fixed stance wins on both measures. Widening the wise rule's band trades loss for competence: at penalty $0.05$ a band of $0.5$ raises its competence to \GBandFiveFiveComp, above the best fixed stance, while its loss rises to \GBandFiveFiveLoss; at a band of $0.8$ the rule stops switching and behaves like a fixed role. The band in the main runs was set a priori at $0.1$; the right band, like the right gain, depends on the cost of switching, as Proposition~\ref{prop:band} says.
+
+\paragraph{5. When challenge needs trust, two balanced caregivers beat a lopsided one plus a middle cop.} With a balanced elder and a fixed blend from the friend, the trust condition yields loss \GTrBalBlendLoss{} and competence \GTrBalBlendComp, better than a warm elder with either middle-cop rule or with the best fixed stance. This matches the finding that two authoritative parents are associated with the best outcomes \citep{simons2007}. In the additive condition the picture differs: a lopsided elder with the wise rule has a lower loss than two balanced caregivers (\GAddWiseLoss{} against \GAddBalBlendLoss) and similar competence (\GAddWiseComp{} against \GAddBalBlendComp). A middle cop also adds value on top of a balanced elder, even with trust (loss \GTrBalWiseLoss{} against \GTrBalBlendLoss), because there is less to fix and so fewer changes of stance (final trust \GTrBalWiseTrust).
+
+Taken together, the simulation supports the analytic picture where its assumptions hold and marks where they stop holding. Complementing helps when contributions add and changing stance is cheap. When the friend's influence depends on trust that stance changes erode, the middle-cop rule as implemented here is worse than a well-chosen consistent stance. We do not read that result as a success of the middle-cop idea in disguise; it is a boundary of the rule.
+
+% =====================================================================

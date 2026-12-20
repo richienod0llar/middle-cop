@@ -1,0 +1,537 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{makecell}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\setlist{nosep,leftmargin=1.5em}
+
+\title{\textbf{Will the Real Cop Please Stand Up?}\\[0.3em]
+\large A Formal Theory of the Middle Cop}
+\author{Rudraksha Samdhani\\\small Independent researcher}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Folk psychology knows two roles for people who help, raise or persuade someone: the \emph{good cop}, who supplies warmth and support, and the \emph{bad cop}, who supplies structure and challenge. We formalise a third, the \emph{middle cop}: an agent who reads what a target needs, subtracts what the others around the target already supply, and supplies the remainder, becoming the good or the bad cop as that remainder changes. The residual rule is old (it is the best response in private public-good provision and the core of functional leadership theory), so the contribution is integrative. In a support--challenge model we prove ten propositions that connect research on flexibility, complementarity, caregiving, negotiation, ethics, control and learning. Three combine known results into new ones. Uncoordinated middle cops, each calibrated as if acting alone, beat having none only when their number is below $2+\tau^2/\sigma^2$, the ratio of diagnostic noise to situational variability plus two. Two caregivers who compensate for each other drift into extreme, opposite roles while the target's needs appear to be met. An agent who learns only from hindsight converges to the best fixed role, so observing before acting is necessary. An agent-based family simulation reproduces every analytic prediction it can check and shows boundary conditions: switching without diagnosis is worse than any fixed role, adding input without complementing does little, two balanced caregivers beat a lopsided one plus a middle cop, and when stance changes cost trust, a consistent bad cop does better. The middle cop is a second-best repair whose consistency lies in its rule, not its behaviour.
+
+\medskip\noindent\textbf{Keywords:} middle cop; good cop/bad cop; complementarity; agent-based model; regulatory flexibility; coparenting; practical wisdom; best response
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+% =====================================================================
+
+Everyone knows the routine. One interrogator shouts, the other offers coffee; one negotiator stonewalls, the other concedes. The good-cop/bad-cop pair is so familiar that it has become shorthand for any division of labour between warmth and pressure, at home as much as at work. It has also been studied: in negotiation experiments the order of a hard and a soft opponent changes how often agreement is reached \citep{hilty1993}, and the contrast between the two roles is thought to be part of why the pair works \citep{hilty1993,rafaeli1991}.
+
+Both cops, however, are fixed roles. Each plays one part regardless of what the other is doing. This paper is about a third role that people describe readily but that has no name and no formal treatment: the \emph{middle cop}. The middle cop first observes the situation and the other people in it, then asks what the person at the centre is missing, and then supplies that. If everyone around the target is soft, the middle cop is firm. If everyone is harsh, the middle cop is warm. When the others change, so does the middle cop.
+
+A small example captures it. A younger sibling needs guidance. The elder sibling is gentle and protective, a natural good cop. The elder's close friend treats the younger one like a brother. If the friend were also gentle, the younger sibling would have two good cops and nobody to set limits. So the friend becomes the firm one: names the hard truth, holds the line. But on the days the elder sibling is stern, after a quarrel or a failure, the friend becomes the soft place to land. The friend's behaviour changes; the friend's purpose does not. The friend is always the person who supplies \emph{what is missing}.
+
+The idea sounds obvious, which is part of the point. The rule ``contribute what is needed minus what others already contribute'' is the best response in models of private public-good provision \citep{bergstrom1986}, and functional leadership theory defines the leader's job as doing ``whatever is not being adequately handled for group needs'' (McGrath, 1962, as cited in \citealp{hackman1986}; see also \citealp{zaccaro2001,morgeson2010}). Matching support and direction to a follower's need is the basis of situational leadership \citep{hersey1969}, and monitoring teammates in order to fill their gaps is ``backup behaviour'' in team science \citep{porter2003,salas2005}. We do not claim the residual rule as new. What is missing is a theory that (a) applies it to a single person's \emph{signed} stance on a support--challenge axis, where the agent may need to oppose an over-supplying co-actor; (b) asks what follows when the rule meets noisy perception, other adaptive agents, switching costs and the need to learn; and (c) checks those consequences against what psychology, family research, negotiation and ethics already know.
+
+The paper makes four contributions.
+\begin{enumerate}
+\item \textbf{An integrative construct.} We define the middle cop precisely, distinguish it from flexibility, self-monitoring, dyadic complementarity and the negotiation tactic, and show that five literatures describe parts of the same decision (Section~\ref{sec:background}).
+\item \textbf{A formal model with ten propositions} (Section~\ref{sec:results1}). Seven translate known results (from public economics, stabilisation policy, control, quantisation and online learning) into this setting, which is useful because it shows they are facets of one problem. Three combine them into results we did not find in prior work: a crowd threshold for uncoordinated middle cops (Proposition~\ref{prop:crowd}), role polarisation under mutual compensation (Proposition~\ref{prop:polar}), and a decomposition showing that observation before action is necessary (Proposition~\ref{prop:learn}).
+\item \textbf{A relational decomposition of the value of adaptation.} The benefit of being a middle cop equals the variance of what the others fail to cover, $\tr\Cov(\theta-b)$, which grows when co-actors' behaviour is unrelated to, or moves against, the target's need (Proposition~\ref{prop:value}).
+\item \textbf{Boundary conditions from simulation} (Section~\ref{sec:results2}). An agent-based model with non-additive trust dynamics shows where the middle cop helps, where it is merely second best, and where it loses.
+\end{enumerate}
+
+Two disclaimers frame everything that follows. First, every theorem holds \emph{inside the model}; the paper offers testable predictions about people, not proofs about them (Section~\ref{sec:predictions}). Second, the bad cop in this paper means structure and demand, not hostility. Harsh control is the parenting dimension most strongly linked to children's externalising problems \citep{pinquart2017}, and nothing here recommends it.
+
+% =====================================================================
+\section{Background: five literatures, one decision}\label{sec:background}
+% =====================================================================
+
+\subsection{Fit, not flexibility}
+
+Personality psychology resolved the person--situation debate by moving consistency from behaviour to pattern. People are stable not in what they do but in \emph{if--then} signatures: if situation A, then behaviour X; if situation B, then behaviour Y \citep{mischel1995,shoda1994,kenrick1988}. Traits describe distributions of states rather than fixed acts \citep{fleeson2001,fleeson2015}, and situations differ in how strongly they constrain behaviour \citep{meyer2010}. The middle cop has exactly such a signature: \emph{if} the field is soft, \emph{then} firm; \emph{if} the field is harsh, \emph{then} warm.
+
+Clinical and health psychology treat the ability to vary responses with context as a resource. Psychological flexibility is linked to health \citep{kashdan2010}, and regulatory flexibility has three parts: sensitivity to context, a repertoire of strategies, and responsiveness to feedback \citep{bonanno2013}. The three map onto the middle cop's observe, supply and update steps. Emotion regulation research makes the same move \citep{aldao2015}.
+
+The most important finding for this paper, however, is a caution. A meta-analysis of 329 samples found that coping flexibility predicts adjustment only modestly overall ($r=.23$), with an 80\% credibility interval that includes zero. The effect was moderate for \emph{strategy--situation fit} and small for broad repertoire or cross-situational variability as such \citep{cheng2014}. Variability is not the virtue; fit is. The middle cop must therefore be defined by what it fits (the residual), and any test of it needs a control that varies without fitting. Our simulations include such a ``random switcher''.
+
+The middle cop is also not a high self-monitor. High self-monitors adjust their self-presentation to match what a situation expects of them \citep{snyder1974,gangestad2000,day2002}. The middle cop adjusts to supply what a situation lacks, which often means doing the opposite of what others expect. One adapts to be liked; the other to be useful.
+
+\subsection{Complementarity and the division of roles}
+
+Interpersonal theory has long described complementarity: in a dyad, warmth tends to invite warmth and dominance tends to invite deference \citep{leary1957,kiesler1983,tracey1994,sadler2003,markey2003}. This complementarity is \emph{dyadic}: it predicts my response to your behaviour toward me. The middle cop's rule is \emph{triadic}: it responds to a co-actor's behaviour toward a third party. Toward the co-actor, the middle cop is anticomplementary on warmth (cool when the co-actor is warm); toward the target, it supplies the missing component. Because dyadic complementarity pulls a person toward the partner's warmth \citep{markey2003,sadler2003}, becoming the firm one next to a warm co-actor takes effort against that pull.
+
+Groups divide roles spontaneously. In small decision-making groups, separate members tended to emerge as task specialists and as socio-emotional specialists \citep{slater1955,bales1955}. Team-role typologies describe stable specialists \citep{belbin1981}, though their validity is mixed \citep{aritzeta2007}. Transactive memory describes how couples and teams divide cognitive labour, and imposing a division on couples who already have an implicit one can hurt \citep{wegner1987,wegner1991}. The middle cop differs from all of these in one respect: it is a single agent who \emph{switches} function depending on who currently fills the other. Functional leadership and team adaptation come closest, describing a monitor--assess--act loop that fills unmet needs \citep{hackman1986,zaccaro2001,morgeson2010,burke2006}, and the leadership literature on versatility treats mastering opposite behaviours as a skill \citep{kaiser2010}. None of these, however, models a signed warmth--firmness stance toward one person, and none asks what happens when several such agents act at once.
+
+\subsection{Caregivers, compensation, and its limits}
+
+Family research offers the most direct evidence, and it is mixed. Parenting that combines warmth with firm control (``authoritative'' parenting) predicts better outcomes than either alone \citep{baumrind1966,baumrind1971,maccoby1983,lamborn1991,steinberg1992,darling1993}. Educational research describes the same combination in ``warm demander'' teachers \citep{kleinfeld1975,bondy2008}, and critical feedback that pairs high standards with assurance of the student's ability is more motivating than criticism alone \citep{cohen1999,yeager2014}. In all of these, \emph{one} adult supplies both warmth and demand.
+
+What happens when two caregivers differ? Adolescents with one authoritative parent showed greater academic competence than peers whose parents were consistent but not authoritative; mixed homes showed more concurrent internalised distress, though not longitudinally \citep{fletcher1999}. Two authoritative parents produced the best outcomes, but one authoritative parent could in most cases buffer a child against a less optimal style \citep{simons2007}. Fathers' supportiveness predicted children's school readiness only when mothers' supportiveness was average or below \citep{martin2010}, which is the residual logic observed in the wild. On the other side, children's perceived dissimilarity between parents in warmth predicted problems over and above the level of parenting \citep{berkien2012}, coparenting conflict and triangulation predict worse adjustment \citep{teubert2010,feinberg2003,mchale1995}, and a warm co-parent did not reliably offset the effects of harsh parenting \citep{schofield2016}. Family systems theory adds that cross-generational coalitions are dysfunctional \citep{minuchin1974}. Siblings and natural mentors also shape development \citep{whiteman2011,feinberg2003mch,dubois2005,vandam2018}, which is where the example of the elder sibling's friend belongs.
+
+Two lessons follow. Compensation by one adult is real, but it is second best: two balanced caregivers do better. And visible inconsistency between caregivers carries its own cost. A theory of the middle cop must represent both.
+
+Developmental psychology also offers a classical version of the middle cop's rule for one adult: contingent tutoring, in which a tutor gives more help after a learner fails and less after the learner succeeds \citep{wood1975,wood1976,wood1978,vandepol2010}, within the learner's zone of proximal development \citep{vygotsky1978}. A preregistered direct replication, however, failed to reproduce the original advantage of contingent instruction on children's independent performance \citep{smit2025}. Contingency is well motivated in theory, but its empirical support is weaker than often assumed. Situational leadership, the closest single-person precedent in management, has likewise received limited empirical support \citep{graeff1983,vecchio1987,thompson2009}.
+
+\subsection{Good cop, bad cop as extraction}
+
+The good-cop/bad-cop tactic has been studied mostly as a way to extract concessions. In a simulated buyer--seller negotiation, a competitive opponent followed by a cooperative one was the sequence most likely to close the gap and reach agreement, and two competitive opponents the least; the authors attributed the effect both to the second opponent's concessions and to a contrast that made it seem more cooperative \citep{hilty1993}. A later study of the team tactic supported a model of strategic role differentiation, with an asymmetry depending on the target's initial inclination \citep{brodt2000}. Emotional contrast is used deliberately by bill collectors and interrogators \citep{rafaeli1991}, related sequential-request effects have been attributed to reciprocal concessions \citep{cialdini1975}, and opponents' displayed emotions are read as strategic information \citep{vankleef2004,vankleef2009}. In interrogation, contrast tactics contribute to false confessions \citep{kassin2004,kassin2010}.
+
+The middle cop shares the tactic's insight that a stance's effect depends on the stances around it, but it inverts the tactic's ethics. The tactic is scripted in advance and serves the interrogator; the middle cop is diagnosed in the moment and serves the target. A simple test separates them: would the role survive being explained openly to the target? (``I'm being strict because everyone else is going easy on you.'') Effect sizes from the extraction literature say nothing about a welfare-oriented role, and we do not borrow them.
+
+\subsection{The philosophical frame}
+
+Aristotle defines virtue as a mean, but not the arithmetic mean of the object: if ten pounds of food are too much and two too little, ``it does not follow that the trainer will order six pounds''; the mean is ``relative to us'', and to feel and act ``at the right times, with reference to the right objects, towards the right people, with the right motive, and in the right way, is what is both intermediate and best'' \citep[II.6]{aristotle2009}. The right choice is fixed by the person of practical wisdom \citep{russell2009,schwartz2010}, a capacity psychologists now study as wisdom \citep{grossmann2020}. Whether the mean is a point on a quantitative scale is disputed \citep{urmson1973,hursthouse1981}; the model below needs only the weaker idea that the right response depends on particulars.
+
+Classical Chinese thought adds timing and relation. The \emph{Zhongyong} praises the exemplary person for holding to the centre \emph{as the moment requires} (\emph{shi zhong}), and it describes harmony (\emph{he}) as different contributions acting in due degree \citep{ames2001}. \emph{Mengzi} 5B1 calls Confucius ``the timeous one'' among the sages because ``when it was proper to go away quickly, he did so; when it was proper to delay, he did so'', and describes him as ``a complete concert'' \citep{mengzi2008}. Early Chinese texts also use weighing (\emph{quan}) as a metaphor for discretionary action \citep{vankeerberghen2005}. The Greek idea of \emph{kairos}, the opportune moment, makes a similar point about the timing of right action \citep{sipiora2002bau,kinneavy2002,benedikt2002}.
+
+The middle cop extends these ideas in one direction. Aristotle's mean is relative to the agent and the occasion, and Confucius's timeliness concerns his own conduct across circumstances. Neither text explicitly makes the right response depend on \emph{what other agents are already supplying}. The \emph{Zhongyong}'s harmony and Mencius's concert come closest, and we present the middle cop as a development of them, not as something found in them.
+
+The strongest philosophical objection comes from situationism: if behaviour varies across situations for everyone, cross-situational variability is not an achievement and character is in doubt \citep{doris2002,harman1999}. The reply from social-intelligence views of virtue is that consistency should be sought across situations that have the same \emph{meaning} for the agent \citep{snow2010}, and that integrity is constancy of reasons and ends rather than of acts \citep{annas2011}. On this view the middle cop is highly consistent: its end (the target's good) and its rule (supply the residual) never change; only the situations to which the rule is applied do. Particularists will resist calling the rule a principle at all \citep{dancy2004}; we treat it as a default, not a law. Critics who prize constancy of character \citep{kupperman2001} and older situation-based ethics \citep{fletcher1966} mark the two ends of the debate.
+
+\subsection{Formal precedents}
+
+The model in Section~\ref{sec:model} borrows from several formal traditions, and we flag them here so that later results can be credited. The residual best response, with its one-for-one crowding out, is standard in private public-good provision \citep{bergstrom1986}, and warm-glow giving explains why real offsetting is partial \citep{andreoni1990}. Credit assignment in multi-agent learning formalises an agent's value as its marginal contribution with others held fixed \citep{wolpert2001,foerster2018}, and role-based multi-agent reinforcement learning lets roles emerge and adapt \citep{wang2020,wang2021}. Stabilisation policy showed that badly informed corrections can increase variance \citep{friedman1953,phillips1954} and that uncertainty about a policy's effect calls for smaller responses \citep{brainard1967}; shrinkage estimators make a related point \citep{james1961,efron1973}. Simultaneous adjustment by several agents can overshoot or diverge: the cobweb model \citep{ezekiel1938}, the instability of Cournot adjustment with more than three firms \citep{theocharis1960}, step-size bounds in consensus algorithms \citep{olfatisaber2007,astrom2008}, oscillations in supply chains and the beer game \citep{sterman1989,lee1997}, and crowding in the minority game \citep{arthur1994,challet1997,savit1999}. Switching costs produce bands of inaction \citep{dixit1989}. A regulator needs as much variety as the disturbances it faces \citep{ashby1956,conant1970,wiener1948}, which in our setting becomes a quantisation problem \citep{max1960,lloyd1982}. Learning to act under uncertainty has well-known regret bounds \citep{lai1985,auer2002,cesabianchi2006,lattimore2020,zinkevich2003,hazan2007,hazan2016}, including for changing environments \citep{garivier2011,besbes2014}. Finally, conditional strategies such as win-stay, lose-shift can outperform fixed ones \citep{nowak1993,kraines1989,imhof2007,axelrod1981,axelrod1984}, but only under conditions \citep{hofbauer2003}.
+
+
+\subsection{What the middle cop adds}
+
+Table~\ref{tab:constructs} summarises how the middle cop relates to its nearest neighbours. Each neighbour shares at least one feature; none combines conditioning on the target's need, conditioning on co-actors, a signed stance on two axes, a benevolent aim and a formal model.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The middle cop and neighbouring constructs. \checkmark: feature present; (\checkmark): partly present; --: absent.}
+\label{tab:constructs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+Construct & \makecell{Responds to\\target's need} & \makecell{Responds to\\co-actors} & \makecell{Signed stance,\\two axes} & \makecell{Aims at\\target's good} & \makecell{Formal\\model}\\
+\midrule
+Self-monitoring \citep{snyder1974} & (\checkmark) & -- & -- & -- & --\\
+Coping / regulatory flexibility \citep{bonanno2013} & \checkmark & -- & -- & \checkmark & --\\
+Interpersonal complementarity \citep{kiesler1983} & -- & (\checkmark) & (\checkmark) & -- & (\checkmark)\\
+Contingent tutoring \citep{wood1976} & \checkmark & -- & -- & \checkmark & --\\
+Situational leadership \citep{hersey1969} & \checkmark & -- & \checkmark & \checkmark & --\\
+Functional leadership, backup \citep{hackman1986,porter2003} & \checkmark & \checkmark & -- & \checkmark & --\\
+Good-cop/bad-cop tactic \citep{hilty1993} & -- & -- & (\checkmark) & -- & --\\
+Task/socio-emotional specialists \citep{bales1955} & (\checkmark) & (\checkmark) & -- & \checkmark & --\\
+Public-good best response \citep{bergstrom1986} & \checkmark & \checkmark & -- & (\checkmark) & \checkmark\\
+\midrule
+Middle cop (this paper) & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =====================================================================
+\section{The model}\label{sec:model}
+% =====================================================================
+
+\paragraph{Stance space.} A \emph{stance} is a vector in $\R^d$. In the leading case $d=2$ and a stance $(s,c)$ records how much \emph{support} (warmth, encouragement, comfort) and how much \emph{challenge} (structure, expectations, limits) an agent supplies to a target in a period. The two axes follow the warmth and demandingness dimensions of parenting research and the affiliation and control axes of the interpersonal circumplex \citep{maccoby1983,kiesler1983}. All results hold for any $d$.
+
+\paragraph{Need, co-actors and residual.} In period $t$ the target needs $\theta_t\in\R^d$. The other people around the target (the \emph{co-actors}) supply a total stance $b_t$. The focal agent supplies $x_t$. We write
+\begin{equation}
+r_t \;=\; \theta_t - b_t
+\end{equation}
+for the \emph{residual}: what the target needs that the co-actors do not supply. Its mean is $m$ and its covariance $\Sigma_r$.
+
+\paragraph{Loss.} The period loss is the squared distance between what the target needs and what it gets,
+\begin{equation}
+\ell_t(x_t) \;=\; \lVert \theta_t - b_t - x_t\rVert^2 \;=\; \lVert r_t - x_t\rVert^2 .
+\end{equation}
+Any positive-definite weighting of the two axes reduces to this case by a change of variables. The quadratic loss says that too little and too much of either support or challenge are both costly, as authoritative-parenting and warm-demander findings suggest. Section~\ref{sec:results2} relaxes additivity and the loss.
+
+\paragraph{Policies.} A \emph{fixed} agent plays the same $x$ every period. Special cases are the \emph{good cop} $x=(g,0)$, the \emph{bad cop} $x=(0,h)$ and a \emph{blend} $x=(g,h)$. A \emph{random switcher} alternates between good and bad cop at random. A \emph{middle cop} sets $x_t$ as a function of what it observes about $r_t$.
+
+\begin{definition}[Middle cop]
+An agent is a middle cop if its stance in each period is chosen to minimise the target's expected loss given its information about the target's need and the co-actors' stances, $x_t\in\arg\min_x \E[\lVert r_t - x\rVert^2 \mid \mathcal{I}_t]$, where $\mathcal{I}_t$ is the agent's information when it acts.
+\end{definition}
+
+The definition makes the middle cop's consistency explicit: the rule and the end are fixed; the behaviour varies with $\mathcal{I}_t$. Different information structures give different kinds of middle cop: a \emph{perceptive} one observes $r_t$ (possibly with noise) before acting; a \emph{reactive} one sees only past outcomes.
+
+
+\paragraph{The sibling example in the model.} Suppose the younger sibling needs roughly $\theta=(0.9,0.8)$: a fair amount of support and of challenge. On most days the warm elder supplies $b=(0.9,0.1)$, so the residual is $r=(0,0.7)$ and the friend should be a bad cop. On the elder's stern days, $b=(0.2,0.9)$ and $r=(0.7,-0.1)$: the friend should be warm and should slightly \emph{soften} the elder's demands, a negative contribution on the challenge axis. If stern days occur 15\% of the time, the mean residual is $m\approx(0.11,0.58)$ and its total variance is $\tr\Sigma_r\approx0.14$. A fixed good cop $(0.8,0)$ then has expected loss $0.14+\lVert m-(0.8,0)\rVert^2\approx0.96$, a fixed bad cop $(0,0.8)$ about $0.20$, and a middle cop who reads the day correctly zero. The bad cop is the right \emph{fixed} role; the middle cop removes the remaining $0.14$, which comes entirely from the elder's changing moods.
+
+% =====================================================================
+\section{Results I: analytic propositions}\label{sec:results1}
+% =====================================================================
+
+Each proposition is followed by its intuition and by the simulation experiment that checks it numerically. Full proofs are in Appendix~\ref{app:proofs}. Simulations use 200 replications of 2{,}000 periods per condition unless stated otherwise, with fixed random seeds; code is described in Appendix~\ref{app:odd}.
+
+\subsection{The residual, redundancy, and the value of adaptation}
+
+\begin{proposition}[Complementary residual]\label{prop:residual}
+For any closed convex set $X$ of feasible stances, the unique loss-minimising stance in period $t$ is the projection of the residual onto $X$, $x_t^\ast=\Pi_X(r_t)$. If stances are unconstrained, $x_t^\ast=r_t$.
+\end{proposition}
+
+This is the interpersonal version of the public-good best response \citep{bergstrom1986}. It is groundwork, not a result: given the loss, ``supply what is missing'' is optimal almost by definition. What is new about the stance space is that the residual can have either sign on each axis. If a co-actor is too harsh, the challenge component of $r_t$ is negative, and an unconstrained middle cop would supply \emph{negative} challenge, for example by softening or reframing the co-actor's demands. Non-negative public-good models rule this out.
+
+\begin{proposition}[Marginal value and redundancy]\label{prop:redundancy}
+Adding a stance $v$ to a configuration whose residual is $r$ changes the loss by $\Delta=\lVert v\rVert^2-2\langle r,v\rangle$. The addition helps if and only if $\langle r,v\rangle>\lVert v\rVert^2/2$.
+\end{proposition}
+
+\begin{corollary}[A second good cop can hurt]
+If the existing stances already meet the target's need in the direction of $v$ ($\langle r,v\rangle\le 0$), adding $v$ strictly increases the loss.
+\end{corollary}
+
+A second good cop is not neutral when support is already met; it is harmful. This is a formal counterpart of the finding that two competitive negotiators did worst \citep{hilty1993}, and of the intuition behind the sibling example.
+
+\begin{proposition}[Value of adaptation]\label{prop:value}
+The expected loss of a fixed stance $x$ is $\tr\Sigma_r+\lVert m-x\rVert^2$, minimised at $x=m$. A middle cop who observes $r_t$ has loss zero. The value of being a middle cop is therefore
+\begin{equation}\label{eq:value}
+V \;=\; \tr\Sigma_r \;=\; \tr\Sigma_\theta+\tr\Sigma_b-2\,\tr\Cov(\theta,b).
+\end{equation}
+\end{proposition}
+
+The proposition separates two questions people often run together. \emph{Which fixed role is best} depends on the mean residual $m$: next to a warm elder sibling, $m$ points toward challenge and the best fixed role is a bad cop. \emph{Whether to be a middle cop at all} depends on the variance of the residual. Equation~\eqref{eq:value} says where that variance comes from. The value of adaptation is zero when the co-actors track the target's need perfectly ($b_t-\theta_t$ constant); it is largest when co-actors vary in ways unrelated to the target's need, or move against it ($\Cov(\theta,b)$ negative). A moody elder sibling creates exactly the kind of variance that only a middle cop removes.
+
+Experiment A checks this. We let the co-actor's stance track the need with slope $\gamma$, $b_t=m_b+\gamma(\theta_t-\mu)+\eta_t$, and vary $\gamma$ from $-1$ to $2$. The loss of the best fixed stance matched the theoretical value $2[(1-\gamma)^2\sigma^2+\sigma_\eta^2]$ to within 0.03 at every $\gamma$ (Figure~\ref{fig:A}). The good cop and bad cop add the squared distance of their fixed stance from $m$. The random switcher, which varies without reading the residual, is worse than the best fixed stance by 0.84 units at every $\gamma$: the squared distance of its average stance from $m$ plus the variance its switching adds. Variability without fit does not help, in line with \citet{cheng2014}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/A_value_vs_correlation.pdf}
+\caption{Experiment A. Mean loss of fixed policies as the co-actor's stance tracks the target's need more or less closely ($\gamma=1$: perfect tracking). The middle cop's loss is zero; the dashed line is the theoretical loss of the best fixed stance, $\tr\Cov(r)$.}
+\label{fig:A}
+\end{figure}
+
+\subsection{Reading the room under noise}
+
+Real middle cops misread situations. Suppose the agent sees $y_t=r_t+\varepsilon_t$, where the noise $\varepsilon_t$ has covariance $T$ and is independent of $r_t$.
+
+\begin{proposition}[Noisy diagnosis]\label{prop:noise}
+Among linear policies $x_t=m+K(y_t-m)$, the expected loss is minimised by the gain $K^\ast=\Sigma_r(\Sigma_r+T)^{-1}$, with loss $\tr\!\left[\Sigma_r(\Sigma_r+T)^{-1}T\right]$. This calibrated middle cop is never worse than the best fixed stance, and strictly better whenever $\Sigma_r\neq 0$. A naive middle cop that reacts fully ($K=I$) has loss $\tr T$, which is worse than the best fixed stance whenever $\tr T>\tr\Sigma_r$. In one dimension, any gain $k\in(0,2k^\ast)$ beats the fixed stance, where $k^\ast=\sigma^2/(\sigma^2+\tau^2)$. If $r_t$ and $\varepsilon_t$ are jointly Gaussian, the linear rule is optimal among all policies.
+\end{proposition}
+
+The calibrated middle cop is a \emph{partial} compensator: it moves from its default role toward full compensation by a fraction that falls as its reading of the situation becomes noisier. An agent who reacts fully to a noisy reading of a stable situation does more harm than one who never adapts. This is the interpersonal form of Friedman's (\citeyear{friedman1953}) warning about badly informed stabilisation and of Brainard's (\citeyear{brainard1967}) attenuation principle. Experiment B confirms the prediction exactly: the calibrated loss matched $\sigma^2\tau^2/(\sigma^2+\tau^2)$ to three decimals for every noise level, and the naive middle cop overtook the fixed cop at $\tau=\sigma$ (Figure~\ref{fig:B}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/B_noisy_diagnosis.pdf}
+\caption{Experiment B. Loss as diagnostic noise grows relative to situational variability. The naive middle cop becomes worse than the best fixed cop when $\tau>\sigma$; the calibrated middle cop is never worse.}
+\label{fig:B}
+\end{figure}
+
+\subsection{Too many middle cops}
+
+What happens when several people around the target are all trying to be the middle cop? Let $n$ adaptive agents adjust their stances in response to the shortfall they observe, $x_{i,t+1}=x_{i,t}+K_ie_t$, where $e_t=\theta_t-b-\sum_ix_{i,t}$ is the unmet need, and let the need drift as $\theta_{t+1}=\theta_t+w_t$ with $\Cov(w_t)=Q$.
+
+\begin{proposition}[Too many middle cops]\label{prop:many}
+The unmet need evolves as $e_{t+1}=(I-\bar K)e_t+w_t$ with $\bar K=\sum_iK_i$.
+\begin{enumerate}[label=(\alph*)]
+\item The system is stable if and only if the spectral radius of $I-\bar K$ is below one; with scalar gains $K_i=k_iI$, if and only if $0<\sum_ik_i<2$.
+\item If $1<\sum_ik_i<2$, the system over-corrects in damped oscillation: the target is pushed alternately toward too much and too little.
+\item If every agent fully closes the gap it sees ($k_i=1$) and the need is fixed, one agent closes it in one step, two agents oscillate forever ($e_{t+1}=-e_t$), and three or more diverge ($|e_t|=(n-1)^t|e_0|$).
+\item With scalar gains summing to $\kappa$, the steady-state variance of the unmet need is $q/[1-(1-\kappa)^2]$ per dimension, minimised at $\kappa=1$.
+\item If agents take turns (each sees the shortfall left by the previous one) with $k_i=1$, a fixed need is met in one round.
+\end{enumerate}
+\end{proposition}
+
+The mathematics is the stability of a linear recursion, and its analogues are well known: Cournot adjustment becomes unstable with more than three firms \citep{theocharis1960}, and consensus algorithms need step sizes bounded by the network degree \citep{olfatisaber2007}. The interpersonal reading is the new part. Two well-meaning adults who each fully compensate for whatever the target lacks will send the target back and forth between too soft and too harsh. The remedies are coordination devices people already use: share the correction (gains summing to one, ``you handle half''), take turns, or let one person be the designated middle cop while the others keep fixed roles. Experiment C reproduces every case (Figure~\ref{fig:C}): with full correction, two agents alternate $\pm1$ forever and three agents produce $1,-2,4,-8,\dots$; under a drifting need, steady-state loss depends only on $\kappa=nk$ and matches theory (for example $0.525$ against $0.526$ at $\kappa=1.9$); sharing the gain or taking turns restores the single-agent loss (about $0.10$) for every $n$ from 1 to 4.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/C_too_many_middle_cops.pdf}
+\caption{Experiment C. Left: unmet need when each of $n$ agents fully closes the gap it sees, with a fixed need. Right: steady-state loss under a drifting need depends only on the total gain $nk$; dashed line is theory.}
+\label{fig:C}
+\end{figure}
+
+\subsection{Crowding and misdiagnosis together}
+
+Propositions~\ref{prop:noise} and~\ref{prop:many} interact. Suppose each of $n$ middle cops has a private noisy reading $y_{i,t}=r_t+\varepsilon_{i,t}$ (independent noise, variance $\tau^2$) of a residual with variance $\sigma^2$, and supplies $x_{i,t}=k\,y_{i,t}$.
+
+\begin{proposition}[Crowd threshold]\label{prop:crowd}
+The target's expected loss is $(1-nk)^2\sigma^2+nk^2\tau^2$.
+\begin{enumerate}[label=(\alph*)]
+\item The best common gain is $k_c=\sigma^2/(n\sigma^2+\tau^2)$, with loss $\sigma^2\tau^2/(n\sigma^2+\tau^2)$, which falls as $n$ grows.
+\item If each agent calibrates as if it were alone, $k_s=\sigma^2/(\sigma^2+\tau^2)$, the group does better than having no middle cop at all if and only if
+\begin{equation}
+n \;<\; 2+\frac{\tau^2}{\sigma^2}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Coordinated middle cops benefit from numbers because their independent readings average out; each should hold back by roughly a factor of $n$. Uncoordinated middle cops each act on their own reading and their corrections pile up. The threshold has a counter-intuitive consequence: \emph{noise protects against crowding}. Agents who are unsure of their reading shrink their responses and overlap less. With accurate agents ($\tau\to0$), two uncoordinated middle cops already do no better than none, and three do worse. We did not find this result in prior work, although it is close in spirit to crowding in the minority game \citep{challet1997,savit1999}. Experiment H matches the formula to two or three decimals, with crossings exactly at $n=3$, $4$ and $6$ for $\tau^2/\sigma^2=1$, $2$ and $4$ (Figure~\ref{fig:H}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/H_crowding_noise.pdf}
+\caption{Experiment H. Loss of $n$ middle cops who each calibrate as if alone (solid) and with the best common gain (dashed). Dotted vertical lines mark the predicted crowd threshold $n=2+\tau^2/\sigma^2$, where solid lines cross the no-middle-cop baseline.}
+\label{fig:H}
+\end{figure}
+
+\subsection{How many modes does a middle cop need?}
+
+People rarely have a continuum of stances available; often the choice is between being the good cop and being the bad cop.
+
+\begin{proposition}[Requisite variety]\label{prop:variety}
+If the agent can use only $K$ distinct stances, its minimum expected loss, even with perfect observation, equals the distortion $D_K$ of the optimal $K$-level quantiser of the residual distribution. $D_1=\tr\Sigma_r$ (a fixed cop), and $D_K$ is non-increasing in $K$. For a one-dimensional Gaussian residual with variance $\sigma^2$, $D_2=(1-2/\pi)\sigma^2\approx0.363\sigma^2$, $D_3\approx0.190\sigma^2$ and $D_4\approx0.117\sigma^2$.
+\end{proposition}
+
+A middle cop with only two modes, good cop and bad cop, already removes $2/\pi\approx64\%$ of the loss a fixed cop suffers; a third mode removes $81\%$. This is a quantitative form of Ashby's (\citeyear{ashby1956}) law of requisite variety: a regulator with fewer responses than the situation has states must pass some of the variation on. Lloyd iteration on 400{,}000 Gaussian draws gave $D_K$ of $1.002$, $0.364$, $0.190$ and $0.118$ for $K=1$ to $4$, matching the tabulated values \citep{max1960}.
+
+\subsection{Switching costs}
+
+Changing stance is not free: it can confuse the target or erode trust. Let a binary middle cop choose $x\in\{-a,+a\}$ on one axis, pay $c>0$ for each switch, and face a residual that follows an autoregressive process with persistence $\rho\in[0,1)$.
+
+\begin{proposition}[Band of inaction]\label{prop:band}
+Given $r_t=r$, holding $+a$ instead of $-a$ for any fixed number of periods reduces expected loss by less than $4a|r|/(1-\rho)$. Hence a switch cannot pay unless $|r|>c(1-\rho)/(4a)$: there is a non-empty band of residuals within which the agent should not switch, and it widens with the switching cost and with how quickly the residual reverts.
+\end{proposition}
+
+This is the interpersonal form of the band of inaction in investment under uncertainty \citep{dixit1989}. A middle cop should not respond to every small change; it should change role only when the gap is large or persistent. In Experiment E the optimal switching threshold was zero without switching costs and grew with them (for $\rho=0.5$: 0.1, 0.4 and 0.9 for $c=0.5$, 2 and 5), always above the lower bound in the proposition, because a switch may later need to be undone (Figure~\ref{fig:E}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/E_switching_cost.pdf}
+\caption{Experiment E. Mean loss plus switching cost as a function of the switching threshold. Dots mark the optimum; the dotted line is the fixed cop.}
+\label{fig:E}
+\end{figure}
+
+\subsection{Reading the room versus learning from hindsight}
+
+The informal definition of the middle cop says that it ``observes the situation'' before acting. Is that essential, or could an agent learn the right stance from the consequences of its past choices?
+
+\begin{proposition}[Perceptive versus reactive]\label{prop:learn}
+\begin{enumerate}[label=(\alph*)]
+\item Suppose residuals are independent and identically distributed and the agent sees each $r_t$ only after acting. The follow-the-mean rule (online gradient descent with step $1/(2t)$) has expected regret against the best fixed stance in hindsight of
+\begin{equation}
+\E[\mathrm{Regret}_T] \;=\; \lVert m-x_1\rVert^2+\tr\Sigma_r\,(1+H_{T-1}) \;=\; \tr\Sigma_r\ln T+O(1),
+\end{equation}
+where $H_n$ is the $n$-th harmonic number.
+\item No agent that acts only on past observations can do better per period than $\E[\tr\Cov(r_t\mid r_1,\dots,r_{t-1})]$. For independent residuals this is $\tr\Sigma_r$, the loss of the best fixed cop. For a one-dimensional autoregressive residual with persistence $\rho$ and variance $\sigma^2$, it is $(1-\rho^2)\sigma^2$.
+\end{enumerate}
+\end{proposition}
+
+Learning from hindsight converges to the best \emph{fixed} role at a logarithmic rate \citep{hazan2007}, but no further. A reactive agent captures a fraction $\rho^2$ of the value of adaptation, and only to the extent that the situation is persistent. Only a perceptive agent, one who reads the situation before acting, can capture all of it, less the cost of noise (Proposition~\ref{prop:noise}). In the original intuition, ``observing the situation'' is not decoration: it is the part that makes the middle cop possible. Experiment F matched part (a) within simulation error at every horizon (for example 24.16 observed against 24.24 predicted at $T=10{,}000$).
+
+\subsection{When both caregivers compensate}
+
+The last proposition considers two caregivers who both behave as middle cops toward the same target, each adjusting to the shortfall it observes with gain $k$ and private noise of variance $\tau^2$. Each may also have a personal default style $a_i$ toward which it is pulled with strength $\lambda\ge0$: $x_{i,t+1}=x_{i,t}+k(e_t+\varepsilon_{i,t})-\lambda(x_{i,t}-a_i)$.
+
+\begin{proposition}[Role polarisation]\label{prop:polar}
+Let $S_t=x_{1,t}+x_{2,t}$ be the caregivers' total stance and $d_t=x_{1,t}-x_{2,t}$ their role split.
+\begin{enumerate}[label=(\alph*)]
+\item The unmet need evolves as $e_{t+1}=(1-2k-\lambda)e_t+\lambda(\theta-a_1-a_2)-k(\varepsilon_{1,t}+\varepsilon_{2,t})$; it is stable when $0<2k+\lambda<2$.
+\item Without a personal default ($\lambda=0$), the role split is a random walk: $\Var(d_t)=2k^2\tau^2t$, which grows without bound.
+\item With a personal default ($\lambda>0$), the split is stationary with variance $2k^2\tau^2/[1-(1-\lambda)^2]$, at the price of a persistent shortfall $\lambda(\theta-a_1-a_2)/(2k+\lambda)$.
+\end{enumerate}
+\end{proposition}
+
+When two people compensate for each other, their \emph{total} stays right but nothing pins down how they divide it. Small misreadings accumulate in the split, so over time one becomes ever harsher and the other ever softer. Because the target's aggregate needs are met, the drift is invisible in the target's outcomes, which is what makes it dangerous: extreme roles carry costs that the aggregate hides (harshness is harmful in itself; \citealp{pinquart2017}), and if one caregiver leaves, the other is left at an extreme. A personal default anchors the split, at the cost of a small, predictable bias. In everyday terms: be a warm bad cop or a firm good cop, not a pure one. This is consistent with the evidence that warmth and demand work best when one person supplies both \citep{baumrind1966,kleinfeld1975,cohen1999}. Experiment I confirms both regimes (Figure~\ref{fig:I}): without anchoring the split's variance grew linearly ($35.1$ at $t=2{,}000$ against $32.4$ predicted, within sampling error), while the unmet need stayed small ($0.019$); with $\lambda=0.02$ the split's variance settled at $0.42$ against $0.41$ predicted.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/I_polarisation.pdf}
+\caption{Experiment I. Five runs of two mutually compensating caregivers without a personal default. Solid and dashed lines of the same colour are the two caregivers' deviations from an even split; their sum, and hence the target's outcome, stays close to need throughout.}
+\label{fig:I}
+\end{figure}
+
+
+\subsection{How much depends on the quadratic loss?}
+
+Several results survive beyond the quadratic, additive setting. Proposition~\ref{prop:residual} holds for any loss that is strictly convex in the gap and smallest when the gap is zero. So does the qualitative content of Proposition~\ref{prop:value}: for such a loss, a perceptive middle cop has the minimum possible loss in every period, and the best fixed stance does strictly worse unless the residual is constant. The closed forms ($\tr\Sigma_r$, $k^\ast$, the crowd threshold) are specific to squared error and additive contributions. The dynamic results (Propositions~\ref{prop:many} and~\ref{prop:polar}) depend on linear adjustment; with bounded stances they hold locally, and saturation turns divergence into oscillation between the bounds. The agent-based model in the next section tests what happens when contributions do not add.
+
+% =====================================================================
+\section{Results II: an agent-based family scenario}\label{sec:results2}
+% =====================================================================
+
+The propositions rely on an additive, quadratic world. Real relationships are not additive: firmness from someone the target does not trust may not land at all, and frequent changes of stance may themselves erode trust. To see whether the conclusions survive, we built an agent-based model of the sibling example. Appendix~\ref{app:odd} documents it with the ODD protocol \citep{grimm2006,grimm2010,grimm2020}, as is standard for agent-based models in this journal \citep{epstein1999,epstein2008,railsback2019}.
+
+\subsection{Design}
+
+The \emph{younger sibling} (target) has a stress level $z_t$ and a competence $q_t\in[0,1]$. Its need is support $s^\ast_t=0.4+z_t$ and challenge $c^\ast_t=0.3+0.9q_t$: a stressed target needs more support, and a more able target needs more stretch. The \emph{elder sibling} is warm, supplying support around $0.9$ and challenge around $0.1$, but on a random $15\%$ of days is stern (support $0.2$, challenge $0.9$). The \emph{friend} (focal agent) observes the residual with noise (standard deviation $0.15$) and chooses a stance by one of the policies below. Competence grows when total challenge is close to need, a stylised zone of proximal development, and stress rises when support falls short or challenge overshoots, plus occasional setbacks.
+
+In the \emph{trust} condition, the friend's challenge lands only in proportion to the target's trust in the friend, $C=c_e+\text{trust}_t\cdot c_f$. Trust grows with the warmth the friend supplies and falls with abrupt changes in the friend's stance (penalty $0.05$ per unit of change in the main runs). In the \emph{additive} condition, trust plays no role.
+
+We compare seven policies for the friend, all fixed before outcomes were examined: good cop; bad cop; balanced blend; random switcher; \emph{matched input}, which supplies the same total amount as the naive middle cop but split evenly between support and challenge, so that it adds input without complementing; \emph{naive middle cop}, which supplies the observed residual; and \emph{wise middle cop}, which applies the three corrections the propositions recommend, with parameters set from theory rather than tuned on outcomes: a calibrated gain around a running estimate of the residual (Proposition~\ref{prop:noise}), a band of inaction (Proposition~\ref{prop:band}), and, in the trust condition, a warmth floor and an aim at \emph{effective} rather than nominal challenge. As a benchmark we also replace the warm elder with a \emph{balanced} elder (support and challenge both around $0.55$) and give the friend a blend or a middle-cop policy. Each condition runs for 600 periods with 200 replications.
+
+\subsection{Findings}
+
+Table~\ref{tab:abm} and Figure~\ref{fig:G} report the results. Five findings stand out.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Agent-based family scenario: mean unmet-need loss per period and younger sibling's final competence (200 replications; 95\% confidence half-widths are below 0.025 for loss and 0.005 for competence).}
+\label{tab:abm}
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{Additive} & \multicolumn{2}{c}{Challenge needs trust}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Elder & Friend's policy & Loss & Competence & Loss & Competence\\
+\midrule
+Warm, moody & Good cop & 1.426 & 0.358 & 1.425 & 0.358\\
+ & Bad cop & 0.656 & 0.777 & \textbf{0.264} & 0.574\\
+ & Balanced blend & 0.591 & 0.583 & 0.593 & 0.582\\
+ & Random switcher & 0.839 & 0.689 & 0.854 & 0.427\\
+ & Matched input & 0.548 & 0.578 & 0.534 & 0.418\\
+ & Naive middle cop & 0.138 & 0.803 & 0.352 & 0.390\\
+ & Wise middle cop & \textbf{0.136} & \textbf{0.805} & 0.420 & \textbf{0.598}\\
+\midrule
+Balanced & Balanced blend & 0.240 & 0.808 & 0.221 & 0.808\\
+ & Naive middle cop & 0.042 & 0.799 & 0.110 & 0.650\\
+ & Wise middle cop & \textbf{0.032} & \textbf{0.817} & \textbf{0.087} & \textbf{0.818}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/G_sibling_abm.pdf}
+\caption{Agent-based family scenario with a warm, occasionally stern elder sibling. Left: mean unmet-need loss. Right: younger sibling's final competence. Error bars are 95\% confidence intervals.}
+\label{fig:G}
+\end{figure}
+
+\paragraph{1. Complementing, not adding, is what helps.} In the additive world the middle cop policies cut the loss by more than three quarters relative to the best fixed role (0.136 against 0.591) and produce the highest competence. The matched-input control, which supplies the same amount without complementing, does little better than a fixed blend (0.548). The random switcher is worse than the bad cop on both measures. What matters is supplying the \emph{right} thing, not more things or different things.
+
+\paragraph{2. The best fixed role is set by the co-actor.} Next to a warm elder, the bad cop is by far the best fixed role (0.656 against 1.426 for the good cop): the mean residual points toward challenge, as Proposition~\ref{prop:value} predicts. The friend in the sibling example is right to be firm most of the time.
+
+\paragraph{3. Two balanced caregivers beat a lopsided one plus a middle cop.} With a balanced elder, even a fixed blend from the friend yields competence of 0.808, higher than a warm elder with the best middle cop, and in the trust condition a far lower loss (0.221 against 0.420). This reproduces the family finding that two authoritative caregivers are better than one authoritative caregiver compensating for another \citep{simons2007,fletcher1999}. A middle cop still adds value on top of a balanced co-actor (loss 0.087 against 0.221 with trust), because there is less to fix and therefore fewer changes of stance.
+
+\paragraph{4. When stance changes cost trust, a consistent bad cop does best on loss.} In the trust condition the naive middle cop changes stance often, loses the target's trust (final trust 0.08) and with it the ability to challenge; competence collapses to 0.390. The wise middle cop keeps more trust (0.31) and produces the highest competence among policies with a warm elder (0.598), but the consistent bad cop achieves the lowest loss (0.264). The middle cop's signature move, turning warm on the elder's stern days, is exactly what a trust-sensitive relationship punishes.
+
+\paragraph{5. The advantage shrinks as switching becomes costlier.} Sensitivity analyses (Appendix~\ref{app:odd}) vary the trust penalty from 0 to 0.2 and the wise middle cop's band of inaction from 0.1 to 0.8. With no penalty, middle-cop policies dominate on competence (0.805 against 0.582 for the bad cop). With a penalty of 0.1 or more, the bad cop matches or beats them on both measures. Widening the band trades loss for trust and competence (at penalty 0.05, a band of 0.5 raises competence to 0.741), until at a band of 0.8 the middle cop stops switching and becomes a fixed role. When standing is fragile, the middle-cop principle itself recommends a near-fixed role with rare switches, which is Proposition~\ref{prop:band} at work.
+
+% =====================================================================
+\section{Discussion}\label{sec:discussion}
+% =====================================================================
+
+\subsection{What the middle cop is, and is not}
+
+The analysis supports a precise reading of the everyday idea. The middle cop is not a compromise halfway between the good cop and the bad cop, and it is not flexibility for its own sake. It is a rule: supply the residual, at a strength matched to how well you can read it, and only when the gap is worth the cost of changing. Its value has a clear source, the part of the target's need that co-actors leave uncovered and that changes over time, and clear limits.
+
+Three of those limits deserve emphasis. First, the middle cop is a \emph{second-best} role. It is the best response to co-actors who are fixed or one-sided, not a substitute for every caregiver being balanced. The family literature and our simulation agree on this. Second, \emph{one} middle cop is good and several uncoordinated ones can be worse than none (Propositions~\ref{prop:many} and~\ref{prop:crowd}). A family or team in which everyone tries to ``fill the gap'' needs a coordination device: a designated middle cop, turn-taking, or an explicit split. Third, mutual compensation hides polarisation (Proposition~\ref{prop:polar}). Caregivers who each make up for the other can drift into extreme roles without anyone noticing, because the child's needs still look met.
+
+\subsection{Consistency of rule, not of behaviour}
+
+The middle cop answers the situationist challenge in the way social-intelligence theories of virtue suggest \citep{snow2010,annas2011}: it is consistent in its end and its rule, and variable in its behaviour only across situations with different meanings. This also clarifies the costs of inconsistency documented in psychology. People differ in how much they want others to be consistent \citep{cialdini1995}, and cross-role inconsistency is linked to lower well-being and authenticity \citep{sheldon1997,donahue1993}. These costs are real, and the trust condition of the simulation shows what they can do. But they bear on behavioural inconsistency without a rule, which the random switcher represents and which performs badly in every condition. Whether targets and middle cops themselves perceive rule-governed switching as inconsistent is an open empirical question.
+
+\subsection{Ethics: benevolent complementarity}
+
+The good-cop/bad-cop tactic and the middle cop use the same lever, the dependence of a stance's effect on the stances around it, for opposite ends. The tactic serves the person who uses it, and it can produce false confessions \citep{kassin2004,kassin2010}. The middle cop serves the target. Three safeguards follow from the analysis. The middle cop should be able to explain its role openly; its firmness should mean structure, not harshness \citep{pinquart2017}; and it should not form a coalition with the target against a primary caregiver, or with a caregiver against the target \citep{minuchin1974}.
+
+\subsection{Implications}
+
+For families, the model suggests that the useful question for a second adult is not ``should I be strict or gentle?'' but ``what is this child not getting from the people around them, and how sure am I?'' For mentors and teams, it suggests designating who fills gaps rather than leaving everyone to compensate, and keeping a personal default rather than becoming a pure specialist. For theorists, it shows that results scattered across public economics, control, quantisation and learning are facets of one interpersonal decision, and that their combination yields new predictions.
+
+
+\subsection{Who should be the middle cop?}
+
+The analysis also says something about \emph{who} is suited to the role. Three properties matter. The first is diagnostic accuracy: Proposition~\ref{prop:noise} makes the value of the role fall with the noise in the agent's reading, and people differ in how accurately they read others' states and in how biased their reading of their own stance is \citep{sadler2003,engel2014}. The second is standing. In the agent-based model, firmness from someone the target does not trust barely lands, and a middle cop who has not banked warmth cannot be an effective bad cop. In the sibling example, the friend can be firm because the friend already treats the younger sibling like a brother. The third is position. A natural mentor or a sibling's friend sits outside the primary caregiving relationship \citep{dubois2005,vandam2018}, so changes in their stance may cost less trust than changes in a parent's, and they are less likely to be drawn into the coparenting conflict that predicts poor outcomes \citep{teubert2010}. Together these suggest that the middle cop is often best played by a trusted third party, not by one of two primary caregivers trying to offset the other, which is the configuration in which Proposition~\ref{prop:polar} predicts polarisation.
+
+Culture may moderate all of this. The meta-analytic link between coping flexibility and adjustment was stronger in less individualistic samples \citep{cheng2014}, and the Confucian tradition treats fitting one's conduct to the relational context as central to virtue \citep{ames2001}. Whether rule-governed switching is read as wisdom or as inconsistency may depend on such norms, which makes culture a natural moderator in the empirical tests proposed below.
+
+\subsection{Testable predictions and a proposed study}\label{sec:predictions}
+
+The model makes predictions that could be tested with people.
+\begin{enumerate}
+\item \textbf{Signature.} Middle-cop behaviour should be consistent within situations in which co-actors supply the same thing and variable across them, an if--then signature distinguishable from random variability \citep{shoda1994}.
+\item \textbf{Relational value.} The benefit a target derives from a complementary third party should grow with the variability of the primary caregiver's stance and with how poorly that stance tracks the target's need (Proposition~\ref{prop:value}).
+\item \textbf{Crowding.} Targets with two uncoordinated compensators should report more alternation between too soft and too harsh treatment than targets with one (Propositions~\ref{prop:many} and~\ref{prop:crowd}).
+\item \textbf{Polarisation.} In caregiver pairs who both compensate, the gap between their stances should grow over time unless each keeps a personal default (Proposition~\ref{prop:polar}).
+\item \textbf{Fragility.} The advantage of a middle cop should shrink, or reverse, in relationships that penalise changes of stance.
+\end{enumerate}
+A feasible first test is a preregistered vignette experiment. Participants would read about a target, a primary caregiver whose stance varies over several scenes, and a third adult, and would choose the third adult's stance in each scene. The design would vary the caregiver's variability and its correlation with the target's need (prediction 2), and would add a second adult in some conditions (prediction 3). A diary study of caregiver pairs could test predictions 1 and 4 in the field. Social sensitivity, which predicts group performance in some studies \citep{woolley2010,engel2014,riedl2021} though the evidence is contested \citep{bates2017}, would be a natural individual-difference moderator.
+
+% =====================================================================
+\section{Limitations}\label{sec:limitations}
+% =====================================================================
+
+The model is deliberately simple. A two-dimensional stance space with a quadratic loss captures the idea that both deficits and excesses hurt, but real support and challenge come in many forms, and their effects need not add. The agent-based model relaxes additivity in one direction (trust), but not in others, such as interactions between support and challenge \citep{cohen1999}. Its parameters are illustrative, not estimated; the simulation shows mechanisms and boundary conditions, not effect sizes.
+
+The theorems hold within the model. Several are known results translated into this setting, and we have tried to credit them; the claim to novelty rests on the integration, the relational decomposition and Propositions~\ref{prop:learn}, \ref{prop:crowd} and~\ref{prop:polar}, and we cannot rule out that equivalent results exist in literatures we did not search. Proposition~\ref{prop:band} gives a necessary condition for switching, not the optimal policy.
+
+The empirical anchors are uneven. Contingent tutoring failed a preregistered replication \citep{smit2025}, situational leadership has weak support \citep{thompson2009}, the evidence on parental compensation is observational \citep{fletcher1999,martin2010,simons2007}, and the negotiation findings concern extraction, not welfare \citep{hilty1993}. We found no study of people deliberately choosing a stance to complement a co-actor. Finally, the model treats co-actors as fixed or as mechanically adaptive; real co-actors may respond strategically to the middle cop, for example by becoming softer because someone else is firm, which could produce the polarisation of Proposition~\ref{prop:polar} by a different route \citep{hernandezleal2017,busoniu2008}.
+
+% =====================================================================
+\section{Conclusion}
+% =====================================================================
+
+The good cop asks how to be kind; the bad cop asks how to be firm. The middle cop asks the question that comes first: what is missing here, and how sure am I? We have shown that this question has precise answers in a simple model. Being a middle cop is worth exactly as much as the variance of what others leave uncovered; it should be done in proportion to how well one can read the situation; it requires reading before acting; it should be done by one person or by several in coordination; and those who do it should keep a personal default so that mutual compensation does not drive them to extremes. The same analysis shows where the idea stops working: when switching is random rather than diagnosed, when every caregiver could simply be balanced, and when the relationship cannot absorb a change of stance. Will the real cop please stand up? On this account, the real cop is not one of the two roles but the judgement that chooses between them.
+
+% =====================================================================
+\section*{Declarations}
+% =====================================================================
+
+\paragraph{Data and code availability.} All simulation code, results and figures are available from the author on request; a public repository with a persistent identifier will be added before publication. The code is written in Python with NumPy and Matplotlib and reproduces every number in this paper from fixed random seeds in under one minute on a laptop.
+
+\paragraph{Ethics.} This study used simulation only and involved no human participants or personal data.
+
+\paragraph{Author contributions (CRediT).} Rudraksha Samdhani: conceptualisation, methodology, formal analysis, software, investigation, writing (original draft, review and editing), visualisation.
+
+\paragraph{Conflict of interest.} The author declares no conflict of interest.
+
+\paragraph{Funding.} This research received no funding.
+
+\paragraph{Use of AI tools.} AI-assisted tools were used to search and verify the literature, to draft and edit text, to derive and check proofs, and to write simulation code. The author directed the work, checked the proofs, re-ran all simulations and takes full responsibility for the content.
+
+% =====================================================================
+\appendix
+\section{Proofs}\label{app:proofs}
+% =====================================================================
+
+Throughout, $\lVert\cdot\rVert$ is the Euclidean norm, expectations are taken over the joint distribution of need, co-actor stances and noise, and all second moments are finite.
+
+\paragraph{Proposition~\ref{prop:residual}.} $\ell_t(x)=\lVert r_t-x\rVert^2$ is strictly convex in $x$. Its minimiser over a closed convex set $X$ exists and is unique, and by the projection theorem it is the point of $X$ nearest to $r_t$, $\Pi_X(r_t)$. If $X=\R^d$, the minimiser is $r_t$. \qed
+
+\paragraph{Proposition~\ref{prop:redundancy}.} $\lVert r-v\rVert^2-\lVert r\rVert^2=\lVert v\rVert^2-2\langle r,v\rangle$, which is negative if and only if $\langle r,v\rangle>\lVert v\rVert^2/2$. For the corollary, if $\langle r,v\rangle\le0$ and $v\ne0$ then $\Delta\ge\lVert v\rVert^2>0$. \qed
+
+\paragraph{Proposition~\ref{prop:value}.} For fixed $x$, $\E\lVert r-x\rVert^2=\E\lVert r-m\rVert^2+\lVert m-x\rVert^2=\tr\Sigma_r+\lVert m-x\rVert^2$, because the cross term has mean zero. This is minimised at $x=m$ with value $\tr\Sigma_r$. A middle cop observing $r_t$ plays $x_t=r_t$ and has loss zero. Finally, $\Cov(\theta-b)=\Sigma_\theta+\Sigma_b-\Cov(\theta,b)-\Cov(b,\theta)$, and taking traces gives \eqref{eq:value}. \qed
+
+\paragraph{Proposition~\ref{prop:noise}.} Write $u=r-m$, so $\E u=0$, $\Cov u=\Sigma_r$, and $y-m=u+\varepsilon$. For $x=m+K(y-m)$, $r-x=(I-K)u-K\varepsilon$, so
+$\E\lVert r-x\rVert^2=\tr[(I-K)\Sigma_r(I-K)^\top]+\tr[KTK^\top]=:J(K)$.
+$J$ is a convex quadratic in $K$ with gradient $-2(I-K)\Sigma_r+2KT$; setting it to zero gives $K^\ast=\Sigma_r(\Sigma_r+T)^{-1}$. Substituting, $J(K^\ast)=\tr\Sigma_r-\tr[\Sigma_r(\Sigma_r+T)^{-1}\Sigma_r]=\tr[\Sigma_r(\Sigma_r+T)^{-1}T]$. The improvement over the best fixed stance ($K=0$, loss $\tr\Sigma_r$) is $\tr[\Sigma_r(\Sigma_r+T)^{-1}\Sigma_r]$, which is non-negative because $(\Sigma_r+T)^{-1}$ is positive definite, and zero only if $\Sigma_r=0$. With $K=I$, $J(I)=\tr T$. In one dimension $J(k)=(1-k)^2\sigma^2+k^2\tau^2<\sigma^2$ if and only if $k(\sigma^2+\tau^2)<2\sigma^2$, that is, $0<k<2k^\ast$. If $(r,\varepsilon)$ are jointly Gaussian, $\E[r\mid y]=m+K^\ast(y-m)$, and the conditional mean minimises expected squared error among all measurable functions of $y$. \qed
+
+\paragraph{Proposition~\ref{prop:many}.} $e_{t+1}=\theta_{t+1}-b-\sum_ix_{i,t+1}=(\theta_t+w_t)-b-\sum_ix_{i,t}-\bar Ke_t=(I-\bar K)e_t+w_t$. (a) A linear recursion driven by independent noise has bounded second moments, and returns to zero without noise, if and only if the spectral radius of $I-\bar K$ is below one; for $\bar K=\kappa I$ the single eigenvalue is $1-\kappa$, and $|1-\kappa|<1$ if and only if $0<\kappa<2$. (b) For $1<\kappa<2$, $1-\kappa\in(-1,0)$, so the noise-free error alternates in sign with shrinking magnitude. (c) With $k_i=1$ and $w_t=0$, $e_{t+1}=(1-n)e_t$. (d) In steady state $\Var e=(1-\kappa)^2\Var e+q$, so $\Var e=q/[1-(1-\kappa)^2]$, which is minimised where $(1-\kappa)^2$ is smallest, at $\kappa=1$. (e) With sequential updates and $k_1=1$, the first agent sets $x_1\leftarrow x_1+e_t$, after which the shortfall seen by the remaining agents is zero. \qed
+
+\paragraph{Proposition~\ref{prop:crowd}.} The total supplied is $k\sum_iy_i=nkr+k\sum_i\varepsilon_i$, so the loss is $\E(r-nkr-k\sum_i\varepsilon_i)^2=(1-nk)^2\sigma^2+nk^2\tau^2$. (a) The derivative $-2n(1-nk)\sigma^2+2nk\tau^2$ vanishes at $k_c=\sigma^2/(n\sigma^2+\tau^2)$; substituting gives $\sigma^2\tau^2/(n\sigma^2+\tau^2)$. (b) The loss is below $\sigma^2$ (no middle cop) if and only if $n^2k^2\sigma^2-2nk\sigma^2+nk^2\tau^2<0$, that is, $k(n\sigma^2+\tau^2)<2\sigma^2$. With $k=k_s=\sigma^2/(\sigma^2+\tau^2)$ this is $n\sigma^2+\tau^2<2\sigma^2+2\tau^2$, that is, $n<2+\tau^2/\sigma^2$. \qed
+
+\paragraph{Proposition~\ref{prop:variety}.} A policy that, for each residual, selects one of $K$ stances $\{x^{(1)},\dots,x^{(K)}\}$ is a $K$-level quantiser of $r$, and its expected loss is the quantiser's mean squared distortion. The minimum over all such policies is, by definition, the optimal distortion $D_K$. Allowing more levels cannot increase the minimum, and $K=1$ gives the best fixed stance with loss $\tr\Sigma_r$. For a scalar Gaussian with variance $\sigma^2$, the optimal two-level quantiser is symmetric with threshold zero \citep{max1960}; its levels are $\pm\E[r\mid r>0]=\pm\sigma\sqrt{2/\pi}$, and its distortion is $\E r^2-(\E|r|)^2=\sigma^2(1-2/\pi)$. The values for $K=3,4$ are from \citet{max1960}. \qed
+
+\paragraph{Proposition~\ref{prop:band}.} Let $r_{t+1}=\rho r_t+\eta_{t+1}$ with $\E[\eta_{t+1}\mid r_t,r_{t-1},\dots]=0$. Then $\E[r_{t+s}\mid r_t=r]=\rho^sr$. In any period, $(r+a)^2-(r-a)^2=4ar$, so holding $+a$ rather than $-a$ in period $t+s$ reduces expected loss by $4a\rho^sr$. Over a fixed holding horizon $h$ the total reduction is $4ar(1-\rho^h)/(1-\rho)<4a|r|/(1-\rho)$. A switch costs $c$, so it cannot pay relative to not switching unless $4a|r|/(1-\rho)>c$. \qed
+
+\paragraph{Proposition~\ref{prop:learn}.} (a) Let $x_1$ be the initial stance and $x_t=\frac{1}{t-1}\sum_{s<t}r_s$ for $t\ge2$; this is online gradient descent on $\ell_t$ with step $1/(2t)$. For $t\ge2$, $x_t$ is independent of $r_t$, unbiased for $m$ and has covariance $\Sigma_r/(t-1)$, so $\E\lVert r_t-x_t\rVert^2=\tr\Sigma_r(1+\tfrac{1}{t-1})$; for $t=1$ it is $\tr\Sigma_r+\lVert m-x_1\rVert^2$. The best fixed stance in hindsight is the sample mean $\bar r$, with $\E\sum_t\lVert r_t-\bar r\rVert^2=(T-1)\tr\Sigma_r$. Subtracting, $\E[\mathrm{Regret}_T]=\lVert m-x_1\rVert^2+\tr\Sigma_r+\tr\Sigma_r\sum_{t=2}^{T}\tfrac{1}{t-1}=\lVert m-x_1\rVert^2+\tr\Sigma_r(1+H_{T-1})$, and $H_{T-1}=\ln T+O(1)$. (b) If $x_t$ is a function of $r_1,\dots,r_{t-1}$, then $\E\lVert r_t-x_t\rVert^2\ge\E\lVert r_t-\E[r_t\mid r_{<t}]\rVert^2=\E\tr\Cov(r_t\mid r_{<t})$. For independent residuals the conditional covariance is $\Sigma_r$. For a stationary Gaussian AR(1) process with variance $\sigma^2$, $\Var(r_t\mid r_{<t})=\Var(\eta_t)=(1-\rho^2)\sigma^2$. \qed
+
+\paragraph{Proposition~\ref{prop:polar}.} Summing the two update rules gives $S_{t+1}=S_t+2ke_t+k(\varepsilon_1+\varepsilon_2)-\lambda(S_t-a_1-a_2)$; with $e_t=\theta-S_t$ this yields (a), and the recursion is stable when $|1-2k-\lambda|<1$. Its stationary mean solves $e^\ast=(1-2k-\lambda)e^\ast+\lambda(\theta-a_1-a_2)$, so $e^\ast=\lambda(\theta-a_1-a_2)/(2k+\lambda)$. Subtracting the update rules gives $d_{t+1}=(1-\lambda)d_t+\lambda(a_1-a_2)+k(\varepsilon_1-\varepsilon_2)$, where $\varepsilon_1-\varepsilon_2$ has variance $2\tau^2$ and is independent across periods. (b) With $\lambda=0$, $d_t=d_0+k\sum_{s<t}(\varepsilon_{1,s}-\varepsilon_{2,s})$, so $\Var d_t=2k^2\tau^2t$. (c) With $0<\lambda<2$, $d_t$ is a stable AR(1) process with stationary variance $2k^2\tau^2/[1-(1-\lambda)^2]$. \qed
+
+% =====================================================================
+\section{ODD description of the agent-based model}\label{app:odd}
+% =====================================================================
+
+\paragraph{Purpose and patterns.} The model asks whether the analytic conclusions survive non-additive trust dynamics and a developing target, and under which conditions a middle cop is better than a fixed role. Patterns used to evaluate it: the best fixed role should be set by the co-actor's mean stance (Proposition~\ref{prop:value}); variability without diagnosis should not help \citep{cheng2014}; two balanced caregivers should beat compensation \citep{simons2007}.
+
+\paragraph{Entities, state variables and scales.} Three agents: the younger sibling (stress $z_t\in[0,2]$, competence $q_t\in[0,1]$, trust in the friend $\text{trust}_t\in[0,1]$), the elder sibling (stance $(s_e,c_e)$) and the friend (stance $(s_f,c_f)\in[0,1.2]^2$; running estimates of the residual's mean and variance). Time is discrete; one period is an interaction episode; runs last 600 periods.
+
+\paragraph{Process overview and scheduling.} Each period: (1) the target's need is computed as $s^\ast=0.4+z_t$, $c^\ast=0.3+0.9q_t$; (2) the elder chooses a stance (warm: $0.9\pm0.1$ support, $0.1\pm0.1$ challenge; stern with probability $0.15$: $0.2$ and $0.9$; balanced variant: $0.55\pm0.1$ on both); (3) the friend observes the residual with Gaussian noise (standard deviation $0.15$) and chooses a stance by its policy; (4) totals are formed, with the friend's challenge weighted by trust in the trust condition; (5) the target updates: $\Delta q=0.02\,e^{-(C-c^\ast)^2/0.08}(1-q)-0.004q$, and $z_{t+1}=0.85z_t+0.15[\max(s^\ast-S,0)+\max(C-c^\ast,0)]+0.3\cdot\mathbf{1}\{\text{setback}\}$ with setback probability $0.05$; (6) trust updates: $\Delta\text{trust}=0.03\,s_f(1-\text{trust})-p\,\lVert x_t-x_{t-1}\rVert_1\,\text{trust}$ with penalty $p=0.05$ in main runs.
+
+\paragraph{Design concepts.} \emph{Sensing:} the friend senses need and the elder's stance with noise. \emph{Adaptation:} middle-cop policies respond to the sensed residual; the wise middle cop uses gain $k=\hat\sigma^2/(\hat\sigma^2+0.15^2)$ around an exponentially weighted estimate of the residual (weight $0.05$), a band of inaction $u=0.1$ (changes smaller than $u$ on an axis are ignored), and, with trust, a warmth floor of $0.2$ and challenge divided by $\max(\text{trust},0.5)$. \emph{Stochasticity:} elder moods, observation noise and setbacks. \emph{Observation:} mean unmet-need loss $(S-s^\ast)^2+(C-c^\ast)^2$ per period, final competence, final trust, and the rate of stance changes larger than $0.3$.
+
+\paragraph{Initialisation.} $z_0=0.5$, $q_0=0.2$, $\text{trust}_0=0.5$, friend's initial stance $(0.4,0.4)$.
+
+\paragraph{Experiments and sensitivity.} Main runs: 2 conditions (additive, trust) $\times$ 6 friend policies $\times$ 200 replications, plus controls (matched input; balanced elder with blend, naive and wise middle cop). Sensitivity: trust penalty $p\in\{0,0.02,0.05,0.1,0.2\}$ for all policies (80 replications each); band $u\in\{0.1,0.3,0.5,0.8\}$ at $p\in\{0,0.05,0.2\}$ for the wise middle cop. Selected sensitivity results: at $p=0$ the wise middle cop reaches competence $0.805$ (bad cop $0.582$); at $p=0.1$, $0.476$ (bad cop $0.562$); at $p=0.2$, $0.414$ (bad cop $0.542$). At $p=0.05$, bands of $0.1$, $0.3$, $0.5$ and $0.8$ give competence $0.600$, $0.681$, $0.741$ and $0.582$.
+
+\paragraph{Analytic experiments.} Experiments A--F, H and I implement the settings of Propositions~\ref{prop:value}--\ref{prop:polar} directly, with the parameter values given in the text and figure captions, 200 replications (60 for Experiments C sweeps and F, 40 for E) and fixed seeds.
+
+\input{references.tex}
+
+\end{document}

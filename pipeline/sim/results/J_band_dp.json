@@ -1,0 +1,164 @@
+[
+ {
+  "beta": 0.95,
+  "rho": 0.0,
+  "c": 0.5,
+  "optimal_threshold": 0.125,
+  "bound_a": 0.0062500000000000056,
+  "bound_b": 0.125,
+  "bound_beta_rho": 0.125
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.0,
+  "c": 2.0,
+  "optimal_threshold": 0.5125000000000002,
+  "bound_a": 0.025000000000000022,
+  "bound_b": 0.5,
+  "bound_beta_rho": 0.5
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.0,
+  "c": 5.0,
+  "optimal_threshold": 1.2625000000000002,
+  "bound_a": 0.06250000000000006,
+  "bound_b": 1.25,
+  "bound_beta_rho": 1.25
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.5,
+  "c": 0.5,
+  "optimal_threshold": 0.125,
+  "bound_a": 0.0062500000000000056,
+  "bound_b": 0.0625,
+  "bound_beta_rho": 0.065625
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.5,
+  "c": 2.0,
+  "optimal_threshold": 0.4250000000000007,
+  "bound_a": 0.025000000000000022,
+  "bound_b": 0.25,
+  "bound_beta_rho": 0.2625
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.5,
+  "c": 5.0,
+  "optimal_threshold": 0.8625000000000007,
+  "bound_a": 0.06250000000000006,
+  "bound_b": 0.625,
+  "bound_beta_rho": 0.65625
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.9,
+  "c": 0.5,
+  "optimal_threshold": 0.11250000000000071,
+  "bound_a": 0.0062500000000000056,
+  "bound_b": 0.012499999999999997,
+  "bound_beta_rho": 0.018125000000000002
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.9,
+  "c": 2.0,
+  "optimal_threshold": 0.3000000000000007,
+  "bound_a": 0.025000000000000022,
+  "bound_b": 0.04999999999999999,
+  "bound_beta_rho": 0.07250000000000001
+ },
+ {
+  "beta": 0.95,
+  "rho": 0.9,
+  "c": 5.0,
+  "optimal_threshold": 0.5250000000000004,
+  "bound_a": 0.06250000000000006,
+  "bound_b": 0.12499999999999997,
+  "bound_beta_rho": 0.18125000000000002
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.0,
+  "c": 0.5,
+  "optimal_threshold": 0.13750000000000018,
+  "bound_a": 0.0012500000000000011,
+  "bound_b": 0.125,
+  "bound_beta_rho": 0.125
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.0,
+  "c": 2.0,
+  "optimal_threshold": 0.5125000000000002,
+  "bound_a": 0.0050000000000000044,
+  "bound_b": 0.5,
+  "bound_beta_rho": 0.5
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.0,
+  "c": 5.0,
+  "optimal_threshold": 1.2625000000000002,
+  "bound_a": 0.012500000000000011,
+  "bound_b": 1.25,
+  "bound_beta_rho": 1.25
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.5,
+  "c": 0.5,
+  "optimal_threshold": 0.125,
+  "bound_a": 0.0012500000000000011,
+  "bound_b": 0.0625,
+  "bound_beta_rho": 0.063125
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.5,
+  "c": 2.0,
+  "optimal_threshold": 0.41250000000000053,
+  "bound_a": 0.0050000000000000044,
+  "bound_b": 0.25,
+  "bound_beta_rho": 0.2525
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.5,
+  "c": 5.0,
+  "optimal_threshold": 0.8500000000000005,
+  "bound_a": 0.012500000000000011,
+  "bound_b": 0.625,
+  "bound_beta_rho": 0.63125
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.9,
+  "c": 0.5,
+  "optimal_threshold": 0.11250000000000071,
+  "bound_a": 0.0012500000000000011,
+  "bound_b": 0.012499999999999997,
+  "bound_beta_rho": 0.013624999999999998
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.9,
+  "c": 2.0,
+  "optimal_threshold": 0.3000000000000007,
+  "bound_a": 0.0050000000000000044,
+  "bound_b": 0.04999999999999999,
+  "bound_beta_rho": 0.05449999999999999
+ },
+ {
+  "beta": 0.99,
+  "rho": 0.9,
+  "c": 5.0,
+  "optimal_threshold": 0.5,
+  "bound_a": 0.012500000000000011,
+  "bound_b": 0.12499999999999997,
+  "bound_beta_rho": 0.13624999999999998
+ }
+]

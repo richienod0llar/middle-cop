@@ -1,0 +1,120 @@
+"""Stage 4' (second revision): reframe around conditions; fix re-review residuals."""
+import sys
+from pathlib import Path
+
+P = Path('/Users/rudraksha.samdhani/middle-cop-paper/paper/main.tex')
+s = P.read_text()
+
+
+def rep(old, new):
+    global s
+    n = s.count(old)
+    if n != 1:
+        sys.exit(f'expected 1, found {n}: {old[:100]!r}')
+    s = s.replace(old, new)
+
+
+def rep_between(start, end, new):
+    global s
+    i = s.index(start); j = s.index(end, i)
+    s = s[:i] + new + s[j:]
+
+
+# ---------------------------------------------------------------- abstract
+rep_between('\\begin{abstract}', '\\medskip\\noindent\\textbf{Keywords:}', r"""\begin{abstract}
+\noindent
+Folk psychology knows two roles for people who help or raise someone: the \emph{good cop}, who supplies warmth, and the \emph{bad cop}, who supplies structure and demands. We formalise a third, the \emph{middle cop}: a helper who reads what a target needs, subtracts what others around the target already supply, and supplies part of the remainder. The residual rule is old, so the contribution is integrative. In a support--challenge model we prove ten propositions, most of them known results restated for this setting. One is a corollary we did not find stated: if the average gap is already covered once, helpers who each calibrate as if they were the only helper beat having no helper only when their number is below $2+\tau^2/\sigma^2$ ($\tau^2$: reading noise; $\sigma^2$: situational variability); with independent misreadings, helpers who take each other into account reach the best group outcome without communicating. An agent-based model of a sibling, an elder sibling, a parent and a friend compares the rule with fixed stances under equal tuning, several trust and growth models, and a global sensitivity analysis. Neither wins in general. The best rule beats the best fixed stance (competence over time: \MRespFullWMDiffAuc, 95\% CI \MRespFullWMDiffAucLo{} to \MRespFullWMDiffAucHi, under the main settings) when readings are accurate, changes of stance cost little trust or responsiveness earns it, and the residual varies; the best fixed stance wins when reading noise is high or trust punishes change. Across \GRN{} re-tuned random parameter settings the fixed stance was significantly better in \GRHelpFixedSig\% and the rule in \GRHelpRuleSig\%. With several adaptive caregivers, helpers who act as if alone over-correct, and roles drift apart unless each keeps a default style.
+
+""")
+
+# ---------------------------------------------------------------- intro contributions
+rep(r"""\item \textbf{A multi-agent simulation with fair comparisons} (Section~\ref{sec:results2}). The rule and fixed stances get the same tuning budget, are compared on the same random numbers, and are tested under three trust models, two growth models, four kinds of caregiver, and several adaptive caregivers at once.
+\item \textbf{Predictions that only the combination of results makes} (Section~\ref{sec:predictions}), including the one we would stake the theory on: a third party following the rule becomes \emph{firmer} next to a \emph{warm} caregiver, and its value grows with the caregiver's variability.""",
+r"""\item \textbf{A map of conditions rather than a verdict} (Section~\ref{sec:results2}). The rule and fixed stances get comparable tuning budgets and the same random numbers, and are compared under four trust models, two growth models, four kinds of caregiver, a global sensitivity analysis in which both are re-tuned, and several adaptive caregivers at once. Neither wins in general; the simulation locates where each does.
+\item \textbf{A prediction that needs the combination of results} (Section~\ref{sec:predictions}). Propositions~\ref{prop:value} and~\ref{prop:noise} and the simulation together imply that a third party's benefit should be largest when the caregiver is lopsided \emph{and} variable \emph{and} the third party reads the situation accurately, and should vanish or reverse when any of the three fails. The signature we would stake the theory on is that such a third party becomes \emph{firmer} next to a \emph{warm} caregiver.""")
+
+# ---------------------------------------------------------------- background fixes
+rep("and agent-based models in this journal have studied how roles and trust emerge \\citep{duong2005,will2008}.",
+    "agent-based models in this journal have studied how roles emerge \\citep{duong2005}, and replication work here has shown how sensitive models of trust can be to their details \\citep{will2008}.")
+
+# ---------------------------------------------------------------- model: falsification timing
+rep(r"""\paragraph{What would count against the idea.} We fixed the following criterion before running the revised simulation: the idea, not one implementation, is undermined if, with equal tuning budgets and a trust model in which responsiveness can build trust, the best rule in the family does worse than the best fixed stance on the primary outcome across most plausible parameter settings. Empirically, it is undermined if third parties who intend to help do not become firmer next to warm caregivers and warmer next to stern ones.""",
+r"""\paragraph{What would count against the idea.} We stated the following criterion during the first revision, after the first revised runs, so it is not a preregistration: the idea, not one implementation, is undermined as a general claim if, with equal tuning budgets and a trust model in which responsiveness can build trust, the best rule in the family does worse than the best fixed stance on the primary outcome across most plausible parameter settings. Section~\ref{sec:results2} reports that this is close to what happens across broad parameter ranges, so we make no general claim for the rule. Empirically, the idea is undermined if third parties who intend to help do not become firmer next to warm caregivers and warmer next to stern ones.""")
+
+# ---------------------------------------------------------------- Prop 4 at most; Prop 6 restrictions
+rep("if the helper must estimate $m$ from $n$ past readings, its loss rises by $\\tr\\Cov(\\hat m)$.",
+    "if the helper must estimate $m$, its loss rises by at most $\\tr\\Cov(\\hat m)$.")
+rep(r"""\item \emph{Aware helpers.} If each helper chooses its gain as a best response to the others' gains, the symmetric equilibrium is $k_c$: helpers who know how many others are compensating reach the best common outcome without communicating. Adjusting toward this equilibrium by repeated best responses converges if and only if $n<2+\tau^2/\sigma^2$.""",
+r"""\item \emph{Aware helpers} (independent misreadings). If each helper chooses its gain as a best response to the others' gains, the symmetric equilibrium is $k_c$: helpers who know how many others are compensating, and what gain they use, reach the best common outcome without communicating. Reaching this equilibrium by repeated best responses, each helper replying to the others' last gains, converges if and only if $n<2+\tau^2/\sigma^2$.""")
+rep(r"""Part (c) says the cure is awareness, not a coordination device: the same team-theoretic logic as \citet{radner1962}.""",
+r"""Part (c) says that awareness of the others is enough to reach the best outcome, but only if helpers already use the equilibrium gain: helpers who \emph{learn} it by replying to each other in turns over-correct beyond the same threshold, so beyond it they need a convention such as dividing the correction equally, or a designated helper. This is the team-theoretic logic of \citet{radner1962}.""")
+rep(r"""If each helper also supplied the mean residual, the group would over-supply it $n$ times and the threshold would fall to two or fewer whatever the noise.""",
+r"""If each helper also supplied the mean residual $m$, the group would add a bias $(n-1)m$, contributing $(n-1)^2\lVert m\rVert^2$ to the loss, and the threshold would fall to two or fewer whatever the noise; the agent-based test in Section~\ref{sec:results2} shows this.""")
+
+# ---------------------------------------------------------------- Prop 8 dangling experiment label
+rep("The simulation of Experiment~E, which uses average cost, finds the same pattern.",
+    "A direct simulation of the average-cost problem finds the same pattern.")
+
+# ---------------------------------------------------------------- Prop 10: threshold-model contrast, IBCT
+rep(r"""That distinguishes drift from Bateson's schismogenesis, in which each party's behaviour provokes more of the opposite in the other, so that differences accelerate in one direction and track conflict \citep{bateson1935}.""",
+r"""That distinguishes drift from Bateson's schismogenesis, in which each party's behaviour provokes more of the opposite in the other, so that differences accelerate in one direction and track conflict \citep{bateson1935}, and from the polarisation process described in couple therapy, in which each partner's efforts to change the other entrench both positions \citep{jacobson1996}. It also differs from response-threshold models of division of labour, in which specialisation is reinforced and becomes stable \citep{bonabeau1996,beshers2001}: in role drift nothing reinforces the split, so specialisation is accidental and reversible.""")
+
+# ---------------------------------------------------------------- Results II design additions
+rep(r"""We further vary the form of the change penalty (quadratic, threshold, role reversals only, unexplained changes only) and add trust decay.""",
+r"""A fourth, \emph{contingent} model credits responsiveness only when the friend's stance moves in the direction in which the need moved, so that a fixed stance earns none. We further vary the form of the change penalty (quadratic, threshold, role reversals only, unexplained changes only) and add trust decay.""")
+rep(r"""\paragraph{Outcomes.} The \emph{primary outcome}, fixed before the revised runs, is competence averaged over the run (the area under the competence curve), which does not saturate the way final competence does. Secondary outcomes are mean stress, which does not move with the need, and mean unmet-need loss.""",
+r"""\paragraph{Outcomes.} The \emph{primary outcome}, chosen when the revised simulation was designed (not preregistered), is competence averaged over the run (the area under the competence curve), which does not saturate the way final competence does. Secondary outcomes are mean stress, mean unmet-need loss and its four parts (too little or too much support or challenge), and a composite fixed in the second revision, competence minus half of mean stress. Stress and loss both depend on the need, which depends on the policy, so neither is a policy-neutral yardstick; the composite does not remove this.""")
+rep(r"""A separate run starts both caregivers from the same default to measure role drift over 3{,}000 periods.""",
+r"""All crowding cells use the same random numbers. A separate run starts both caregivers from the same default to measure role drift over 3{,}000 periods. To test Proposition~\ref{prop:crowd} itself, a third set of runs places one to four helpers next to a moody elder and a steady parent; each helper reads the residual with private noise and applies the level rule, either as if alone (supplying the mean residual and the gain that would be best alone) or aware (supplying its share of the mean and the shared-optimal gain), with common random numbers.""")
+
+# ---------------------------------------------------------------- Results II findings (rewritten)
+rep_between(r"""\paragraph{1. With equal tuning, the best rule beats the best fixed stance under the main model.}""",
+            r"""\paragraph{5. Where the rule's trust costs come from, and what the alternative penalty forms do.}""",
+            Path('/Users/rudraksha.samdhani/middle-cop-paper/pipeline/stage4/findings_1_4_round2.tex').read_text())
+rep(r"""Weighting the friend's support at 0.6 (\VWeight), biased readings of support (\VBiasS) or challenge (\VBiasC), and noiseless readings (\VNoNoise) left the rule ahead; without a cost of over-support the advantage was \VOverZero, and with a doubled cost \VOverHigh.""",
+r"""Weighting the friend's support at 0.6 (\VWeight), biased readings of support (\VBiasS) or challenge (\VBiasC), and noiseless readings (\VNoNoise) left the rule ahead; without a cost of over-support the advantage was \VOverZero, and with a doubled cost \VOverHigh. Most of the unmet-need loss came from too much support: for the best rule \MRespFullWMTRLSO{} of \MRespFullWMTRLoss, for the best fixed stance \MRespFullWMTFLSO{} of \MRespFullWMTFLoss, and for the preset corrected rule, whose warmth floor adds support next to a warm elder, \MRespFullWMCorrLSO{} of \MRespFullWMCorrLoss.""")
+rep_between(r"""\paragraph{7. Several adaptive caregivers: crowding and drift survive.}""", r"""\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/abm_multi.pdf}""",
+r"""\paragraph{7. Several adaptive caregivers: over-correction, crowding and drift survive.} Figure~\ref{fig:multi} shows the multi-agent scenario, which tests Proposition~\ref{prop:many} (incremental correctors). With three adaptive agents and full gains, agents acting as if alone over-corrected (the unmet challenge changed sign in \MuThreeAloneKTenOsc{} of periods; loss \MuThreeAloneKTenLoss), while agents dividing the gain by their number did not (\MuThreeAwareKTenOsc; loss \MuThreeAwareKTenLoss). With low gains over-correction was mild. In the direct test of Proposition~\ref{prop:crowd}, helpers acting as if alone made things worse with every helper added: competence fell from \CRMidNOneAloneAuc{} with one helper to \CRMidNTwoAloneAuc{} with two and \CRMidNFourAloneAuc{} with four, because each also supplied the mean residual. Aware helpers improved slightly with numbers (\CRMidNTwoAwareAuc{} with two, \CRMidNFourAwareAuc{} with four), because their noisy readings averaged out; with noisier readings ($\tau=0.4$) the pattern was the same (\CRHiNFourAloneAuc{} against \CRHiNFourAwareAuc{} with four). When both caregivers started from the same style and adapted without a default, their shares of each axis spread out roughly uniformly: \DrFreeExtreme\% of shares ended beyond 90\% for one caregiver (a uniform spread gives 20\%) and \DrFreeCentral\% between 40 and 60\%. With a weak pull toward a default, these figures were \DrAnchExtreme\% and \DrAnchCentral\%. Roles drift; they do not escalate.
+
+""")
+
+# ---------------------------------------------------------------- Discussion reframe
+rep(r"""The middle cop is a rule: supply the residual, at a gain matched to how well you read it, holding a personal default, and changing role only when the gap is worth the cost. Its value comes from the part of the target's need that co-actors leave uncovered \emph{and that changes}; next to a steady caregiver, a well-chosen fixed stance does almost as well. The revised simulation reverses the earlier version's headline: under equal tuning and a trust model in which responsiveness builds trust, the best rule beats the best fixed stance. But the advantage is modest, it shrinks when the target can seek support itself, and it reverses when stance changes cost more trust than responsiveness earns. These are limits of the rule.""",
+r"""The middle cop is a rule: supply the residual, at a gain matched to how well you read it, holding a personal default, and changing role only when the gap is worth the cost. Its value comes from the part of the target's need that is left uncovered \emph{and that changes}, whether because the co-actor varies or because the target's own need does. Neither of the two headlines this paper went through survives: a consistent stance does not beat the middle cop in general, and the middle cop does not beat a well-chosen consistent stance in general. In the simulation the rule wins when readings are accurate, when changing stance costs little trust or responsiveness earns it, and when the residual varies; a fixed stance wins when readings are noisy or when the relationship punishes change. The advantage, where it exists, is modest and shrinks when the target can seek support itself. These are limits of the rule, and they are what the theory predicts: Proposition~\ref{prop:noise} says adaptation should shrink with noise, Proposition~\ref{prop:band} that switching costs widen the band of inaction, and Proposition~\ref{prop:value} that the value of adapting is the variance of the residual.""")
+rep(r"""Three more limits matter. The middle cop is a \emph{second-best} role: it repairs gaps that co-actors leave. Several helpers who each act as if alone do harm, and the cure is awareness of the others, which in the model needs no communication beyond knowing how many are helping. And mutual compensation lets roles drift unless each helper keeps a default.""",
+r"""Three more limits matter. The middle cop is a \emph{second-best} role: it repairs gaps that co-actors leave. Several helpers who each act as if alone do harm. Awareness of the others is enough if helpers already use the shared gain, but helpers who find it by replying to each other over-correct when there are many of them, so in practice a convention (divide the correction, take turns, or designate one helper) is the safer remedy. And mutual compensation lets roles drift unless each helper keeps a default.""")
+rep(r"""The polarisation result points to a mixed view: responsiveness to the right reason, anchored by a stable default.""",
+r"""The role-drift result points to a mixed view: responsiveness to the right reason, anchored by a stable default.""")
+rep(r"""Whether explained switching is perceived as inconsistent is a hypothesis to test.""",
+r"""Whether explained switching is perceived as inconsistent is a hypothesis to test, and it connects to the ethics below: if a helper says why it is changing stance, the change is transparent, and transparent changes may cost less trust. The main trust model penalises all changes alike; the variant that penalises only unexplained changes favoured the rule (Finding~5).""")
+rep(r"""We offer this as a hypothesis, with the individualism--collectivism of the family's cultural context as the moderator to measure.""",
+r"""Whether Confucian ethics is best read as a role ethics is itself debated, so we offer this as a hypothesis, with the individualism--collectivism of the family's cultural context as the moderator to measure.""")
+rep(r"""Each rival is addressed by a design below.""",
+r"""The designs below are matched to these rivals: the signature test (prediction 1) separates complementing from stress buffering and contrast; removing the target's choice of whom to approach separates it from target seeking; manipulating the co-actor experimentally (a confederate) removes child effects, selection and strategic co-actors.""")
+rep(r"""\item \textbf{Relational value.} The benefit to the target grows with the caregiver's variability and with how poorly the caregiver tracks the target's need; next to a steady caregiver it is near zero.""",
+r"""\item \textbf{Relational value.} The benefit to the target grows with the variance of what the caregiver leaves unmet, which rises with the caregiver's variability and with how poorly the caregiver tracks the target's changing need, and it shrinks or reverses when the third party reads the situation poorly.""")
+rep(r"""Stance could be recorded moment by moment with a joystick method.""",
+r"""Stance could be recorded moment by moment with a joystick method. A preregistered analysis would test the caregiver-warmth $\times$ third-party-stance interaction (prediction 1) with a directional hypothesis in a mixed model with participants as random effects, and the caregiver-variability $\times$ reading-accuracy interaction on target outcomes (prediction 2).""")
+
+# ---------------------------------------------------------------- limitations
+rep(r"""The simulation's conclusions depend on modelling choices, which we have tried to expose rather than hide: the trust model decides the winner (Figure~\ref{fig:map}), the cost of over-support changes the size of the advantage, and the target's own support seeking shrinks it.""",
+r"""The simulation's conclusions depend on modelling choices, which we have tried to expose rather than hide: the trust model and reading noise decide the winner (Figure~\ref{fig:map}), the cost of over-support changes the size of the advantage, the target's own support seeking shrinks it, and the margin depends on how finely the fixed stance is tuned. The global sensitivity analysis holds the growth and stress equations fixed. The multi-agent friend's responsiveness is computed from the shared unmet need, not exactly as in the single-helper scenario, and when only the caregivers adapt the friend's trust stays at its initial value.""")
+rep(r"""The rule family was revised during the work (an earlier ``corrected'' rule with fixed settings is reported alongside), and the earlier simulation is archived with the code.""",
+r"""The rule family was revised during the work (an earlier ``corrected'' rule with fixed settings is reported alongside); the earlier simulations, including the first rule as reconstructed from the development log, are archived with the code.""")
+
+# ---------------------------------------------------------------- conclusion
+rep(r"""In a richer simulation the rule beats any fixed stance when responsiveness builds trust and the co-actor is variable, nearly ties next to a steady co-actor, and loses when changing stance costs more trust than responding earns. The middle cop, on this account, is a rule with known limits, not a name for good judgement.""",
+r"""In a richer simulation neither the rule nor a consistent stance wins in general: the rule does better when readings are accurate, the residual varies and the relationship does not punish change, and a consistent stance does better otherwise. The middle cop, on this account, is a rule with known limits, not a name for good judgement.""")
+
+# ---------------------------------------------------------------- declarations
+rep(r"""\paragraph{Data and code availability.} All simulation code, results, sensitivity scripts and figures, including the archived earlier versions of the simulation and of the corrected rule, are available from the author and will be deposited in a public archive with a persistent identifier (DOI) before publication, with a README, the random seeds and a list of package versions. Every simulation number in this paper is generated from the stored results by a script.""",
+r"""\paragraph{Data and code availability.} All simulation code, results, sensitivity scripts, figures and the paper's sources, including archived earlier versions of the simulation and of the rule, are available at \url{https://github.com/richienod0llar/middle-cop}, with a README, the random seeds and pinned package versions. A persistent identifier (DOI) will be minted for the archived release before publication. Every simulation number in this paper is generated from the stored results by a script.""")
+
+# ---------------------------------------------------------------- appendix B additions
+rep(r"""\paragraph{6. Input data.} None.""",
+r"""\paragraph{6. Input data.} None. \emph{Contingent trust:} responsiveness credit $=\text{clip}\big(\langle x_t-x_{t-1},\,r_t-r_{t-1}\rangle/(\lVert r_t-r_{t-1}\rVert^2+0.01),0,1\big)$, where $r$ is the true residual. \emph{Composite outcome:} competence over the run minus half of mean stress. \emph{Fine grid:} $61\times61$ fixed stances (step 0.025), 20 tuning replications. \emph{Re-tuned global analysis:} \GRN{} draws, both families re-tuned with reduced grids (12 replications) and evaluated on 60 fresh replications each; reading noise up to 0.6 and over-support cost up to 2. \emph{Crowd test:} helpers' readings share a running mean estimate; no trust dynamics; 200 replications of 600 periods; reading noise 0.15 and 0.4.""")
+
+P.write_text(s)
+print('ok')

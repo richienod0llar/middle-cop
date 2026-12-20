@@ -1,0 +1,36 @@
+Theocharis, R. D. (1960). On the stability of the Cournot solution on the oligopoly problem. *The Review of Economic Studies, 27*(2), 133–134. https://doi.org/10.2307/2296135
+Max, J. (1960). Quantizing for minimum distortion. *IRE Transactions on Information Theory, 6*(1), 7–12. https://doi.org/10.1109/TIT.1960.1057548
+Lloyd, S. P. (1982). Least squares quantization in PCM. *IEEE Transactions on Information Theory, 28*(2), 129–137. https://doi.org/10.1109/TIT.1982.1056489
+Hazan, E., Agarwal, A., & Kale, S. (2007). Logarithmic regret algorithms for online convex optimization. *Machine Learning, 69*(2–3), 169–192. https://doi.org/10.1007/s10994-007-5016-8
+Radner, R. (1962). Team decision problems. *The Annals of Mathematical Statistics, 33*(3), 857–881. https://doi.org/10.1214/aoms/1177704455
+Weitenberg, E., Jiang, Y., Zhao, C., Mallada, E., De Persis, C., & Dörfler, F. (2019). Robust decentralized secondary frequency control in power systems: Merits and tradeoffs. *IEEE Transactions on Automatic Control, 64*(10), 3967–3982. https://doi.org/10.1109/TAC.2018.2884650
+Tegling, E., & Sandberg, H. (2019). Noise-induced limitations to the scalability of distributed integral control. *Systems & Control Letters, 130*, 23–31. https://doi.org/10.1016/j.sysconle.2019.06.005
+Simpson-Porco, J. W., Dörfler, F., & Bullo, F. (2013). Synchronization and power sharing for droop-controlled inverters in islanded microgrids. *Automatica, 49*(9), 2603–2611. https://doi.org/10.1016/j.automatica.2013.05.018
+Legge, J. (Trans.). (1895). *The Chinese classics: Vol. 2. The works of Mencius* (2nd ed., rev.). Clarendon Press.
+Davis, E. P., Stout, S. A., Molet, J., Vegetabile, B., Glynn, L. M., Sandman, C. A., Heins, K., Stern, H., & Baram, T. Z. (2017). Exposure to unpredictable maternal sensory signals influences cognitive development across species. *Proceedings of the National Academy of Sciences, 114*(39), 10390–10395. https://doi.org/10.1073/pnas.1703444114
+Kieffer, J. C. (1983). Uniqueness of locally optimal quantizer for log-concave density and convex error weighting function. *IEEE Transactions on Information Theory, 29*(1), 42–47. https://doi.org/10.1109/TIT.1983.1056622
+Cohen, S., & Wills, T. A. (1985). Stress, social support, and the buffering hypothesis. *Psychological Bulletin, 98*(2), 310–357. https://doi.org/10.1037/0033-2909.98.2.310
+Bolger, N., Zuckerman, A., & Kessler, R. C. (2000). Invisible support and adjustment to stress. *Journal of Personality and Social Psychology, 79*(6), 953–961. https://doi.org/10.1037/0022-3514.79.6.953
+Rempel, J. K., Holmes, J. G., & Zanna, M. P. (1985). Trust in close relationships. *Journal of Personality and Social Psychology, 49*(1), 95–112. https://doi.org/10.1037/0022-3514.49.1.95
+van IJzendoorn, M. H., Sagi, A., & Lambermon, M. W. E. (1992). The multiple caretaker paradox: Data from Holland and Israel. *New Directions for Child and Adolescent Development, 1992*(57), 5–24. https://doi.org/10.1002/cd.23219925703
+Halgunseth, L. C., Perkins, D. F., Lippold, M. A., & Nix, R. L. (2013). Delinquent-oriented attitudes mediate the relation between parental inconsistent discipline and early adolescent behavior. *Journal of Family Psychology, 27*(2), 293–302. https://doi.org/10.1037/a0031962
+Jouriles, E. N., Murphy, C. M., Farris, A. M., Smith, D. A., Richters, J. E., & Waters, E. (1991). Marital adjustment, parental disagreements about child rearing, and behavior problems in boys: Increasing the specificity of the marital assessment. *Child Development, 62*(6), 1424–1433. https://doi.org/10.2307/1130816
+Orford, J. (1986). The rules of interpersonal complementarity: Does hostility beget hostility and dominance, submission? *Psychological Review, 93*(3), 365–377. https://doi.org/10.1037/0033-295X.93.3.365
+Beshers, S. N., & Fewell, J. H. (2001). Models of division of labor in social insects. *Annual Review of Entomology, 46*(1), 413–440. https://doi.org/10.1146/annurev.ento.46.1.413
+Kamtekar, R. (2004). Situationism and virtue ethics on the content of our character. *Ethics, 114*(3), 458–491. https://doi.org/10.1086/381696
+Brown, L. (1997). What is "the mean relative to us" in Aristotle's Ethics? *Phronesis, 42*(1), 77–93. https://doi.org/10.1163/156852897321163418
+Väyrynen, P. (2006). Moral generalism: Enjoy in moderation. *Ethics, 116*(4), 707–741. https://doi.org/10.1086/505232
+Smetana, J. G., & Asquith, P. (1994). Adolescents' and parents' conceptions of parental authority and personal autonomy. *Child Development, 65*(4), 1147–1162. https://doi.org/10.1111/j.1467-8624.1994.tb00809.x
+Noggle, R. (1996). Manipulative actions: A conceptual and moral analysis. *American Philosophical Quarterly, 33*(1), 43–55.
+Dworkin, G. (1972). Paternalism. *The Monist, 56*(1), 64–84. https://doi.org/10.5840/monist197256119
+Brock, R. L., & Lawrence, E. (2009). Too much of a good thing: Underprovision versus overprovision of partner support. *Journal of Family Psychology, 23*(2), 181–192. https://doi.org/10.1037/a0015402
+Bell, R. Q. (1968). A reinterpretation of the direction of effects in studies of socialization. *Psychological Review, 75*(2), 81–95. https://doi.org/10.1037/h0025583
+Bateson, G. (1935). Culture contact and schismogenesis. *Man, 35*, Article 199. https://doi.org/10.2307/2789408
+Julier, S. J., & Uhlmann, J. K. (1997). A non-divergent estimation algorithm in the presence of unknown correlations. In *Proceedings of the 1997 American Control Conference* (Vol. 4, pp. 2369–2373). IEEE. https://doi.org/10.1109/ACC.1997.609105
+Reis, H. T. (2012). Perceived partner responsiveness as an organizing theme for the study of relationships and well-being. In L. Campbell & T. J. Loving (Eds.), *Interdisciplinary research on close relationships: The case for integration* (pp. 27–52). American Psychological Association. https://doi.org/10.1037/13486-002
+Durrant, S., Li, W.-Y., & Schaberg, D. (Trans.). (2016). *Zuo tradition / Zuozhuan: Commentary on the "Spring and Autumn Annals"* (3 vols.). University of Washington Press.
+Hursthouse, R. (1999). *On virtue ethics*. Oxford University Press.
+Duong, D. V., & Grefenstette, J. (2005). SISTER: A symbolic interactionist simulation of trade and emergent roles. *Journal of Artificial Societies and Social Simulation, 8*(1), 1. https://www.jasss.org/8/1/1.html
+Will, O., & Hegselmann, R. (2008). A replication that failed: On the computational model in "Michael W. Macy and Yoshimichi Sato: Trust, cooperation and market formation in the U.S. and Japan. Proceedings of the National Academy of Sciences, May 2002". *Journal of Artificial Societies and Social Simulation, 11*(3), 3. https://www.jasss.org/11/3/3.html
+Hochschild, A. R. (1983). *The managed heart: Commercialization of human feeling*. University of California Press.
+Jacobson, N. S., & Christensen, A. (1996). *Integrative couple therapy: Promoting acceptance and change*. W. W. Norton.
