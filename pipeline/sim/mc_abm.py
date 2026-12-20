@@ -497,15 +497,16 @@ def exp_global_retuned():
     out = {}
     for form in ["helpful", "contingent"]:
         rng = np.random.default_rng(SEED + (88 if form == "helpful" else 89))
-        n = 100
+        n = 300
         lhs = {k: a + (b - a) * (rng.permutation(n) + rng.random(n)) / n for k, (a, b) in ranges.items()}
         diffs, lo, hi = [], [], []
         for i in range(n):
             over = {k: float(lhs[k][i]) for k in ranges if k != "elder_s"}
             over["elder_base"] = (float(lhs["elder_s"][i]), 0.1)
             P = preset("responsive", "full", "warm_moody", resp_form=form, **over)
-            bf, br, _ = tune(P, SEED + 4000 + i, R=12, small=True)
-            ev = evaluate(P, [bf, br], ["f", "r"], SEED + 5000 + i, R=60); o = ev.pop("_raw")
+            bf, br, _ = tune(P, SEED + 4000 + i + (0 if form == "helpful" else 1000), R=12, small=True)
+            ev = evaluate(P, [bf, br], ["f", "r"], SEED + 6000 + i + (0 if form == "helpful" else 1000), R=60)
+            o = ev.pop("_raw")
             d = paired(o, 1, 0, "auc"); diffs.append(d[0]); lo.append(d[1]); hi.append(d[2])
         X = np.column_stack([np.argsort(np.argsort(lhs[k])) for k in ranges]).astype(float)
         y = np.argsort(np.argsort(diffs)).astype(float)
@@ -533,9 +534,9 @@ def exp_crowd_abm():
     obs_noise = rng.standard_normal((R, T, 4, 2))
     parent = np.array([0.25, 0.35])
     for tau in [0.15, 0.4]:
-        for n in [1, 2, 3, 4]:
+        for n in [0, 1, 2, 3, 4]:
             for aware in [False, True]:
-                if n == 1 and aware:
+                if n <= 1 and aware:
                     continue
                 z = np.full(R, 0.5); q = np.full(R, 0.2)
                 mh = np.tile([0.3, 0.5], (R, 1)); s2 = np.full((R, 2), 0.1)
@@ -546,18 +547,20 @@ def exp_crowd_abm():
                     se = np.where(stern, 0.2, 0.55) + 0.1 * en[:, t, 0] + parent[0]
                     ce = np.where(stern, 0.9, 0.05) + 0.1 * en[:, t, 1] + parent[1]
                     r = np.stack([s_star - se, c_star - ce], 1)
-                    Y = r[:, None, :] + tau * obs_noise[:, t, :n, :]
-                    if aware:
+                    Y = r[:, None, :] + tau * obs_noise[:, t, :max(n, 1), :]
+                    if n == 0:
+                        k = np.zeros_like(s2); base = np.zeros_like(mh)
+                    elif aware:
                         k = s2 / (n * s2 + tau ** 2); base = mh / n
                     else:
                         k = s2 / (s2 + tau ** 2); base = mh
                     X = np.clip(base[:, None, :] + k[:, None, :] * (Y - mh[:, None, :]), 0, 1.5)
-                    tot = X.sum(1)
+                    tot = X.sum(1) if n > 0 else np.zeros((R, 2))
                     S = se + tot[:, 0]; C = ce + tot[:, 1]
                     loss += (S - s_star) ** 2 + (C - c_star) ** 2
                     ybar = Y.mean(1); dev = ybar - mh
                     mh = 0.95 * mh + 0.05 * ybar
-                    s2 = np.maximum(0.95 * s2 + 0.05 * (dev ** 2 - tau ** 2 / n), 1e-3)
+                    s2 = np.maximum(0.95 * s2 + 0.05 * (dev ** 2 - tau ** 2 / max(n, 1)), 1e-3)
                     wq = np.exp(-((C - c_star) ** 2) / 0.08)
                     fs_ = np.minimum(S / s_star, 1.0) * np.exp(-0.5 * np.maximum(S - s_star, 0)); fz = 1 / (1 + z)
                     q = np.clip(q + 0.02 * wq * (1 - q) * fs_ * fz - 0.004 * q, 0, 1); auc += q

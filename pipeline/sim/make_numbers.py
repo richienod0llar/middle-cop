@@ -127,7 +127,7 @@ m("MapContFixedWinsCells", sum(d["diff_auc"][2] < 0 for d in Mp["pen_resp_contin
 for d in Mp["pen_resp_contingent"]:
     nm = f"MapContP{PEN[d['pen']]}R{ER[d['eta_r']]}"
     m(nm, sgn(d["diff_auc"][0]))
-tw = [d for d in Mp["tau_stern"] if d["diff_auc"][1] > 0]
+tw = [d for d in Mp["tau_stern"] if d["diff_auc"][2] >= 0]      # rule wins or ties
 m("MapTauRuleMax", max(d["tau"] for d in tw), "{:.2f}")
 fw = [d for d in Mp["tau_stern"] if d["diff_auc"][2] < 0]
 m("MapTauFixedMin", min(d["tau"] for d in fw), "{:.2f}")
@@ -147,7 +147,7 @@ for k, nm in [("helpful", "Help"), ("contingent", "Cont")]:
 m("GRN", GR["helpful"]["n"], "{:d}")
 CR = load("abm_crowd.json")
 for c in CR:
-    nm = f"CR{'Mid' if c['tau'] == 0.15 else 'Hi'}N{['', 'One', 'Two', 'Three', 'Four'][c['n']]}{'Aware' if c['aware'] else 'Alone'}"
+    nm = f"CR{'Mid' if c['tau'] == 0.15 else 'Hi'}N{['Zero', 'One', 'Two', 'Three', 'Four'][c['n']]}{'Aware' if c['aware'] else 'Alone'}"
     m(nm + "Auc", c["auc"][0]); m(nm + "Loss", c["loss"][0]); m(nm + "Stress", c["stress"][0])
 
 V = load("abm_variants.json")

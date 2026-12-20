@@ -1,0 +1,1248 @@
+[
+ {
+  "key": "aldao2015",
+  "doi": "10.1007/s10608-014-9662-4",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Emotion Regulation Flexibility",
+  "crossref_year": 2015
+ },
+ {
+  "key": "ames2001",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "andreoni1990",
+  "doi": "10.2307/2234133",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Impure Altruism and Donations to Public Goods: A Theory of Warm-Glow Giving",
+  "crossref_year": 1990
+ },
+ {
+  "key": "aristotle2009",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "aritzeta2007",
+  "doi": "10.1111/j.1467-6486.2007.00666.x",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Belbin's Team Role Model: Development, Validity and Applications for Team Building*",
+  "crossref_year": 2007
+ },
+ {
+  "key": "arthur1994",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "ashby1956",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "astrom2008",
+  "doi": "10.1515/9781400828739)",
+  "status": "DOI_FETCH_FAIL",
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "key": "auer2002",
+  "doi": "10.1023/A:1013689704352",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Finite-time Analysis of the Multiarmed Bandit Problem",
+  "crossref_year": 2002
+ },
+ {
+  "key": "axelrod1981",
+  "doi": "10.1126/science.7466396",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Evolution of Cooperation",
+  "crossref_year": 1981
+ },
+ {
+  "key": "axelrod1984",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "bales1955",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "bateson1935",
+  "doi": "10.2307/2789408",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "199. Culture Contact and Schismogenesis",
+  "crossref_year": 1935
+ },
+ {
+  "key": "baumrind1966",
+  "doi": "10.2307/1126611",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Effects of Authoritative Parental Control on Child Behavior",
+  "crossref_year": 1966
+ },
+ {
+  "key": "baumrind1971",
+  "doi": "10.1037/h0030372",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Current patterns of parental authority.",
+  "crossref_year": 1971
+ },
+ {
+  "key": "belbin1981",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "bell1968",
+  "doi": "10.1037/h0025583",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "A reinterpretation of the direction of effects in studies of socialization.",
+  "crossref_year": 1968
+ },
+ {
+  "key": "benedikt2002",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "bergstrom1986",
+  "doi": "10.1016/0047-2727(86)90024-1",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "On the private provision of public goods",
+  "crossref_year": 1986
+ },
+ {
+  "key": "berkien2012",
+  "doi": "10.1007/s00787-011-0234-9",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Children\u2019s perceptions of dissimilarity in parenting styles are associated with internalizing and externalizing behavior",
+  "crossref_year": 2012
+ },
+ {
+  "key": "besbes2014",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "beshers2001",
+  "doi": "10.1146/annurev.ento.46.1.413",
+  "status": "CHECK",
+  "issues": [
+   "title sim 0.27: crossref \"M\n                    <scp>ODELS OF</scp>\n                    D\n      \""
+  ],
+  "crossref_title": "M\n                    <scp>ODELS OF</scp>\n                    D\n                    <scp>IVISION OF</scp>\n              ",
+  "crossref_year": 2001
+ },
+ {
+  "key": "bolger2000",
+  "doi": "10.1037/0022-3514.79.6.953",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Invisible support and adjustment to stress.",
+  "crossref_year": 2000
+ },
+ {
+  "key": "bonabeau1996",
+  "doi": "10.1098/rspb.1996.0229",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Quantitative study of the fixed threshold model for the regulation of division of labour in insect societies",
+  "crossref_year": 1996
+ },
+ {
+  "key": "bonanno2013",
+  "doi": "10.1177/1745691613504116",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Regulatory Flexibility",
+  "crossref_year": 2013
+ },
+ {
+  "key": "bondy2008",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "brainard1967",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "brock2009",
+  "doi": "10.1037/a0015402",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Too much of a good thing: Underprovision versus overprovision of partner support.",
+  "crossref_year": 2009
+ },
+ {
+  "key": "brodt2000",
+  "doi": "10.1006/obhd.1999.2879",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Working Together but in Opposition: An Examination of the \u201cGood-Cop/Bad-Cop\u201d Negotiating Team Tactic",
+  "crossref_year": 2000
+ },
+ {
+  "key": "brown1997",
+  "doi": "10.1163/156852897321163418",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "What is \"the mean relative to us\" in Aristotle's Ethics?",
+  "crossref_year": 1997
+ },
+ {
+  "key": "burke2006",
+  "doi": "10.1037/0021-9010.91.6.1189",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Understanding team adaptation: A conceptual analysis and model.",
+  "crossref_year": 2006
+ },
+ {
+  "key": "cesabianchi2006",
+  "doi": "10.1017/CBO9780511546921",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Prediction, Learning, and Games",
+  "crossref_year": 2006
+ },
+ {
+  "key": "challet1997",
+  "doi": "10.1016/S0378-4371(97)00419-6",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Emergence of cooperation and organization in an evolutionary game",
+  "crossref_year": 1997
+ },
+ {
+  "key": "cheng2014",
+  "doi": "10.1037/a0037913",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Coping flexibility and psychological adjustment to stressful life changes: A meta-analytic review.",
+  "crossref_year": 2014
+ },
+ {
+  "key": "cialdini1975",
+  "doi": "10.1037/h0076284",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Reciprocal concessions procedure for inducing compliance: The door-in-the-face technique.",
+  "crossref_year": 1975
+ },
+ {
+  "key": "cialdini1995",
+  "doi": "10.1037/0022-3514.69.2.318",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Preference for consistency: The development of a valid measure and the discovery of surprising behavioral implications.",
+  "crossref_year": 1995
+ },
+ {
+  "key": "cohen1985",
+  "doi": "10.1037/0033-2909.98.2.310",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Stress, social support, and the buffering hypothesis.",
+  "crossref_year": 1985
+ },
+ {
+  "key": "cohen1999",
+  "doi": "10.1177/0146167299258011",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Mentor\u2019s Dilemma: Providing Critical Feedback Across the Racial Divide",
+  "crossref_year": 1999
+ },
+ {
+  "key": "conant1970",
+  "doi": "10.1080/00207727008920220",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Every good regulator of a system must be a model of that system \u2020",
+  "crossref_year": 1970
+ },
+ {
+  "key": "cutrona1990",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "dancy2004",
+  "doi": "10.1093/0199270023.001.0001",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Ethics Without Principles",
+  "crossref_year": 2004
+ },
+ {
+  "key": "darling1993",
+  "doi": "10.1037/0033-2909.113.3.487",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Parenting style as context: An integrative model.",
+  "crossref_year": 1993
+ },
+ {
+  "key": "davis2017",
+  "doi": "10.1073/pnas.1703444114",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Exposure to unpredictable maternal sensory signals influences cognitive development across species",
+  "crossref_year": 2017
+ },
+ {
+  "key": "day2002",
+  "doi": "10.1037/0021-9010.87.2.390",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Self-monitoring personality at work: A meta-analytic investigation of construct validity.",
+  "crossref_year": 2002
+ },
+ {
+  "key": "dixit1989",
+  "doi": "10.1086/261619",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Entry and Exit Decisions under Uncertainty",
+  "crossref_year": 1989
+ },
+ {
+  "key": "donahue1993",
+  "doi": "10.1037/0022-3514.64.5.834",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The divided self: Concurrent and longitudinal effects of psychological adjustment and social roles on self-concept diffe",
+  "crossref_year": 1993
+ },
+ {
+  "key": "doris2002",
+  "doi": "10.1017/CBO9781139878364",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Lack of Character",
+  "crossref_year": 2002
+ },
+ {
+  "key": "dubois2005",
+  "doi": "10.2105/AJPH.2003.031476",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Natural Mentoring Relationships and Adolescent Health: Evidence From a National Study",
+  "crossref_year": 2005
+ },
+ {
+  "key": "duong2005",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "durrant2016",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "dworkin1972",
+  "doi": "10.5840/monist197256119",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Paternalism",
+  "crossref_year": 1972
+ },
+ {
+  "key": "efron1973",
+  "doi": "10.1080/01621459.1973.10481350",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Stein's Estimation Rule and its Competitors\u2014An Empirical Bayes Approach",
+  "crossref_year": 1973
+ },
+ {
+  "key": "engel2014",
+  "doi": "10.1371/journal.pone.0115212",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Reading the Mind in the Eyes or Reading between the Lines? Theory of Mind Predicts Collective Intelligence Equally Well ",
+  "crossref_year": 2014
+ },
+ {
+  "key": "epstein1999",
+  "doi": "10.1002/(SICI)1099-0526(199905/06)4:5<41::AID-CPLX9>3.0.CO;2-F",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Agent-based computational models and generative social science",
+  "crossref_year": 1999
+ },
+ {
+  "key": "epstein2008",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "ezekiel1938",
+  "doi": "10.2307/1881734",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Cobweb Theorem",
+  "crossref_year": 1938
+ },
+ {
+  "key": "feinberg2003",
+  "doi": "10.1207/S15327922PAR0302_01",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Internal Structure and Ecological Context of Coparenting: A Framework for Research and Intervention",
+  "crossref_year": 2003
+ },
+ {
+  "key": "feinberg2003mch",
+  "doi": "10.1111/1467-8624.00606",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Sibling Differentiation: Sibling and Parent Relationship Trajectories in Adolescence",
+  "crossref_year": 2003
+ },
+ {
+  "key": "fleeson2001",
+  "doi": "10.1037/0022-3514.80.6.1011",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Toward a structure- and process-integrated view of personality: Traits as density distributions of states.",
+  "crossref_year": 2001
+ },
+ {
+  "key": "fleeson2015",
+  "doi": "10.1016/j.jrp.2014.10.009",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Whole Trait Theory",
+  "crossref_year": 2015
+ },
+ {
+  "key": "fletcher1999",
+  "doi": "10.2307/353563",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Adolescents' Well-Being as a Function of Perceived Interparental Consistency",
+  "crossref_year": 1999
+ },
+ {
+  "key": "foerster2018",
+  "doi": "10.1609/aaai.v32i1.11794",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Counterfactual Multi-Agent Policy Gradients",
+  "crossref_year": 2018
+ },
+ {
+  "key": "friedman1953",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "gangestad2000",
+  "doi": "10.1037/0033-2909.126.4.530",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Self-monitoring: Appraisal and reappraisal.",
+  "crossref_year": 2000
+ },
+ {
+  "key": "garivier2011",
+  "doi": "10.1007/978-3-642-24412-4_16",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "On Upper-Confidence Bound Policies for Switching Bandit Problems",
+  "crossref_year": 2011
+ },
+ {
+  "key": "graeff1983",
+  "doi": "10.5465/amr.1983.4284738",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Situational Leadership Theory: A Critical View",
+  "crossref_year": 1983
+ },
+ {
+  "key": "grimm2006",
+  "doi": "10.1016/j.ecolmodel.2006.04.023",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "A standard protocol for describing individual-based and agent-based models",
+  "crossref_year": 2006
+ },
+ {
+  "key": "grimm2010",
+  "doi": "10.1016/j.ecolmodel.2010.08.019",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The ODD protocol: A review and first update",
+  "crossref_year": 2010
+ },
+ {
+  "key": "grimm2020",
+  "doi": "10.18564/jasss.4259",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The ODD Protocol for Describing Agent-Based and Other Simulation Models: A Second Update to Improve Clarity, Replication",
+  "crossref_year": 2020
+ },
+ {
+  "key": "grossmann2020",
+  "doi": "10.1080/1047840X.2020.1750917",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Science of Wisdom in a Polarized World: Knowns and Unknowns",
+  "crossref_year": 2020
+ },
+ {
+  "key": "hackman1986",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "halgunseth2013",
+  "doi": "10.1037/a0031962",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Delinquent-oriented attitudes mediate the relation between parental inconsistent discipline and early adolescent behavio",
+  "crossref_year": 2013
+ },
+ {
+  "key": "harman1999",
+  "doi": "10.1111/1467-9264.00062",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "XIV\u2014Moral Philosophy Meets Social Psychology: Virtue Ethics and the Fundamental Attribution Error",
+  "crossref_year": 1999
+ },
+ {
+  "key": "hazan2007",
+  "doi": "10.1007/s10994-007-5016-8",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Logarithmic regret algorithms for online convex optimization",
+  "crossref_year": 2007
+ },
+ {
+  "key": "hazan2016",
+  "doi": "10.1561/2400000013",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Introduction to Online Convex Optimization",
+  "crossref_year": 2016
+ },
+ {
+  "key": "hernandezleal2017",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "hersey1969",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "hilty1993",
+  "doi": "10.1006/obhd.1993.1039",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Black-Hat/White-Hat Strategy in Bilateral Negotiation",
+  "crossref_year": 1993
+ },
+ {
+  "key": "hochschild1983",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "hofbauer2003",
+  "doi": "10.1090/S0273-0979-03-00988-1",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Evolutionary game dynamics",
+  "crossref_year": 2003
+ },
+ {
+  "key": "hursthouse1981",
+  "doi": "10.1093/aristotelian/81.1.57",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "IV\u2014A False Doctrine of the Mean",
+  "crossref_year": 1981
+ },
+ {
+  "key": "hursthouse1999",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "imhof2007",
+  "doi": "10.1016/j.jtbi.2007.03.027",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Tit-for-tat or win-stay, lose-shift?",
+  "crossref_year": 2007
+ },
+ {
+  "key": "jacobson1996",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "james1961",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "jouriles1991",
+  "doi": "10.2307/1130816",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Marital Adjustment, Parental Disagreements about Child Rearing, and Behavior Problems in Boys: Increasing the Specificit",
+  "crossref_year": 1991
+ },
+ {
+  "key": "julier1997",
+  "doi": "10.1109/ACC.1997.609105",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "A non-divergent estimation algorithm in the presence of unknown correlations",
+  "crossref_year": 1997
+ },
+ {
+  "key": "kaiser2010",
+  "doi": "10.1037/a0019987",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Assessing flexible leadership as a mastery of opposites.",
+  "crossref_year": 2010
+ },
+ {
+  "key": "kamtekar2004",
+  "doi": "10.1086/381696",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Situationism and Virtue Ethics on the Content of Our Character",
+  "crossref_year": 2004
+ },
+ {
+  "key": "kashdan2010",
+  "doi": "10.1016/j.cpr.2010.03.001",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Psychological flexibility as a fundamental aspect of health",
+  "crossref_year": 2010
+ },
+ {
+  "key": "kassin2004",
+  "doi": "10.1111/j.1529-1006.2004.00016.x",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Psychology of Confessions",
+  "crossref_year": 2004
+ },
+ {
+  "key": "kassin2010",
+  "doi": "10.1007/s10979-009-9188-6",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Police-induced confessions: Risk factors and recommendations.",
+  "crossref_year": 2010
+ },
+ {
+  "key": "kenrick1988",
+  "doi": "10.1037/0003-066X.43.1.23",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Profiting from controversy: Lessons from the person-situation debate.",
+  "crossref_year": 1988
+ },
+ {
+  "key": "kieffer1983",
+  "doi": "10.1109/TIT.1983.1056622",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Uniqueness of locally optimal quantizer for log-concave density and convex error weighting function",
+  "crossref_year": 1983
+ },
+ {
+  "key": "kiesler1983",
+  "doi": "10.1037/0033-295X.90.3.185",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The 1982 Interpersonal Circle: A taxonomy for complementarity in human transactions.",
+  "crossref_year": 1983
+ },
+ {
+  "key": "kinneavy2002",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "kleinfeld1975",
+  "doi": "10.1086/443191",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Effective Teachers of Eskimo and Indian Students",
+  "crossref_year": 1975
+ },
+ {
+  "key": "kraines1989",
+  "doi": "10.1007/BF00134056",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Pavlov and the prisoner's dilemma",
+  "crossref_year": 1989
+ },
+ {
+  "key": "lai1985",
+  "doi": "10.1016/0196-8858(85)90002-8",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Asymptotically efficient adaptive allocation rules",
+  "crossref_year": 1985
+ },
+ {
+  "key": "lamborn1991",
+  "doi": "10.2307/1131151",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Patterns of Competence and Adjustment among Adolescents from Authoritative, Authoritarian, Indulgent, and Neglectful Fam",
+  "crossref_year": 1991
+ },
+ {
+  "key": "lattimore2020",
+  "doi": "10.1017/9781108571401",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Bandit Algorithms",
+  "crossref_year": 2020
+ },
+ {
+  "key": "leary1957",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "lee1997",
+  "doi": "10.1287/mnsc.43.4.546",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Information Distortion in a Supply Chain: The Bullwhip Effect",
+  "crossref_year": 1997
+ },
+ {
+  "key": "legge1895",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "lloyd1982",
+  "doi": "10.1109/TIT.1982.1056489",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Least squares quantization in PCM",
+  "crossref_year": 1982
+ },
+ {
+  "key": "maccoby1983",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "markey2003",
+  "doi": "10.1177/0146167203253474",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Complementarity of Interpersonal Behaviors in Dyadic Interactions",
+  "crossref_year": 2003
+ },
+ {
+  "key": "martin2010",
+  "doi": "10.1037/a0018073",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "When fathers\u2019 supportiveness matters most: Maternal and paternal parenting and children\u2019s school readiness.",
+  "crossref_year": 2010
+ },
+ {
+  "key": "max1960",
+  "doi": "10.1109/TIT.1960.1057548",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Quantizing for minimum distortion",
+  "crossref_year": 1960
+ },
+ {
+  "key": "mchale1995",
+  "doi": "10.1037/0012-1649.31.6.985",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Coparenting and triadic interactions during infancy: The roles of marital distress and child gender.",
+  "crossref_year": 1995
+ },
+ {
+  "key": "mengzi2008",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "meyer2010",
+  "doi": "10.1177/0149206309349309",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "A Review and Synthesis of Situational Strength in the Organizational Sciences",
+  "crossref_year": 2010
+ },
+ {
+  "key": "minuchin1974",
+  "doi": "10.4159/9780674041127",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Families and Family Therapy",
+  "crossref_year": 1974
+ },
+ {
+  "key": "mischel1995",
+  "doi": "10.1037/0033-295X.102.2.246",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "A cognitive-affective system theory of personality: Reconceptualizing situations, dispositions, dynamics, and invariance",
+  "crossref_year": 1995
+ },
+ {
+  "key": "morgeson2010",
+  "doi": "10.1177/0149206309347376",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Leadership in Teams: A Functional Approach to Understanding Leadership Structures and Processes",
+  "crossref_year": 2010
+ },
+ {
+  "key": "noggle1996",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "nowak1993",
+  "doi": "10.1038/364056a0",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "A strategy of win-stay, lose-shift that outperforms tit-for-tat in the Prisoner's Dilemma game",
+  "crossref_year": 1993
+ },
+ {
+  "key": "olfatisaber2007",
+  "doi": "10.1109/JPROC.2006.887293",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Consensus and Cooperation in Networked Multi-Agent Systems",
+  "crossref_year": 2007
+ },
+ {
+  "key": "orford1986",
+  "doi": "10.1037/0033-295X.93.3.365",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The rules of interpersonal complementarity: Does hostility beget hostility and dominance, submission?",
+  "crossref_year": 1986
+ },
+ {
+  "key": "phillips1954",
+  "doi": "10.2307/2226835",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Stabilisation Policy in a Closed Economy",
+  "crossref_year": 1954
+ },
+ {
+  "key": "pinquart2017",
+  "doi": "10.1037/dev0000295",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Associations of parenting dimensions and styles with externalizing problems of children and adolescents: An updated meta",
+  "crossref_year": 2017
+ },
+ {
+  "key": "porter2003",
+  "doi": "10.1037/0021-9010.88.3.391",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Backing up behaviors in teams: The role of personality and legitimacy of need.",
+  "crossref_year": 2003
+ },
+ {
+  "key": "radner1962",
+  "doi": "10.1214/aoms/1177704455",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Team Decision Problems",
+  "crossref_year": 1962
+ },
+ {
+  "key": "rafaeli1991",
+  "doi": "10.2307/256388",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "EMOTIONAL CONTRAST STRATEGIES AS MEANS OF SOCIAL INFLUENCE: LESSONS FROM CRIMINAL INTERROGATORS AND BILL COLLECTORS.",
+  "crossref_year": 1991
+ },
+ {
+  "key": "railsback2019",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "reis2012",
+  "doi": "10.1037/13486-002",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Perceived partner responsiveness as an organizing theme for the study of relationships and well-being.",
+  "crossref_year": null
+ },
+ {
+  "key": "rempel1985",
+  "doi": "10.1037/0022-3514.49.1.95",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Trust in close relationships.",
+  "crossref_year": 1985
+ },
+ {
+  "key": "russell2009",
+  "doi": "10.1093/acprof:oso/9780199565795.001.0001",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Practical Intelligence and the Virtues",
+  "crossref_year": 2009
+ },
+ {
+  "key": "sadler2003",
+  "doi": "10.1037/0022-3514.84.1.80",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Is who you are who you're talking to? Interpersonal style and complementarily in mixed-sex interactions.",
+  "crossref_year": 2003
+ },
+ {
+  "key": "salas2005",
+  "doi": "10.1177/1046496405277134",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Is there a \u201cBig Five\u201d in Teamwork?",
+  "crossref_year": 2005
+ },
+ {
+  "key": "savit1999",
+  "doi": "10.1103/PhysRevLett.82.2203",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Adaptive Competition, Market Efficiency, and Phase Transitions",
+  "crossref_year": 1999
+ },
+ {
+  "key": "schofield2016",
+  "doi": "10.1016/j.socscimed.2016.03.027",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Harsh parenting, physical health, and the protective role of positive parent-adolescent relationships",
+  "crossref_year": 2016
+ },
+ {
+  "key": "sheldon1997",
+  "doi": "10.1037/0022-3514.73.6.1380",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Trait self and true self: Cross-role variation in the Big-Five personality traits and its relations with psychological a",
+  "crossref_year": 1997
+ },
+ {
+  "key": "shoda1994",
+  "doi": "10.1037/0022-3514.67.4.674",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Intraindividual stability in the organization and patterning of behavior: Incorporating psychological situations into th",
+  "crossref_year": 1994
+ },
+ {
+  "key": "simons2007",
+  "doi": "10.1177/0192513X06294593",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Linking Mother\u2013Father Differences in Parenting to a Typology of Family Parenting Styles and Adolescent Outcomes",
+  "crossref_year": 2007
+ },
+ {
+  "key": "simpsonporco2013",
+  "doi": "10.1016/j.automatica.2013.05.018",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Synchronization and power sharing for droop-controlled inverters in islanded microgrids",
+  "crossref_year": 2013
+ },
+ {
+  "key": "sipiora2002bau",
+  "doi": "10.1353/book4489",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Rhetoric and Kairos: Essays in History, Theory, and Praxis",
+  "crossref_year": 2002
+ },
+ {
+  "key": "slater1955",
+  "doi": "10.2307/2087389",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Role Differentiation in Small Groups",
+  "crossref_year": 1955
+ },
+ {
+  "key": "smetana1994",
+  "doi": "10.1111/j.1467-8624.1994.tb00809.x",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Adolescents' and Parents' Conceptions of Parental Authority and Personal Autonomy",
+  "crossref_year": 1994
+ },
+ {
+  "key": "smit2025",
+  "doi": "10.1037/edu0000965",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "What it takes to tutor\u2014A preregistered direct replication of the scaffolding experimental study by D. Wood et al. (1978)",
+  "crossref_year": 2025
+ },
+ {
+  "key": "snow2010",
+  "doi": "10.4324/9780203880579",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Virtue as Social Intelligence",
+  "crossref_year": 2010
+ },
+ {
+  "key": "snyder1974",
+  "doi": "10.1037/h0037039",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Self-monitoring of expressive behavior.",
+  "crossref_year": 1974
+ },
+ {
+  "key": "steinberg1992",
+  "doi": "10.2307/1131532",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Impact of Parenting Practices on Adolescent Achievement: Authoritative Parenting, School Involvement, and Encouragement ",
+  "crossref_year": 1992
+ },
+ {
+  "key": "sterman1989",
+  "doi": "10.1287/mnsc.35.3.321",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment",
+  "crossref_year": 1989
+ },
+ {
+  "key": "tegling2019",
+  "doi": "10.1016/j.sysconle.2019.06.005",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Noise-induced limitations to the scalability of distributed integral control",
+  "crossref_year": 2019
+ },
+ {
+  "key": "teubert2010",
+  "doi": "10.1080/15295192.2010.492040",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Association Between Coparenting and Child Adjustment: A Meta-Analysis",
+  "crossref_year": 2010
+ },
+ {
+  "key": "theocharis1960",
+  "doi": "10.2307/2296135",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "On the Stability of the Cournot Solution on the Oligopoly Problem",
+  "crossref_year": 1960
+ },
+ {
+  "key": "thompson2009",
+  "doi": "10.1016/j.leaqua.2009.06.014",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Situational leadership theory: A test of three versions",
+  "crossref_year": 2009
+ },
+ {
+  "key": "tracey1994",
+  "doi": "10.1037/0022-3514.67.5.864",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "An examination of the complementarity of interpersonal behavior.",
+  "crossref_year": 1994
+ },
+ {
+  "key": "urmson1973",
+  "doi": "10.1525/9780520340985-012)",
+  "status": "DOI_FETCH_FAIL",
+  "err": "HTTP Error 404: Not Found"
+ },
+ {
+  "key": "vandam2018",
+  "doi": "10.1002/ajcp.12248",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Does Natural Mentoring Matter? A Multilevel Meta\u2010analysis on the Association Between Natural Mentoring and Youth Outcome",
+  "crossref_year": 2018
+ },
+ {
+  "key": "vandepol2010",
+  "doi": "10.1007/s10648-010-9127-6",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Scaffolding in Teacher\u2013Student Interaction: A Decade of Research",
+  "crossref_year": 2010
+ },
+ {
+  "key": "vanijzendoorn1992",
+  "doi": "10.1002/cd.23219925703",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The multiple caretaker paradox: Data from Holland and Israel",
+  "crossref_year": 1992
+ },
+ {
+  "key": "vankeerberghen2005",
+  "doi": "10.1017/S0362502800002182",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Choosing Balance: Weighing (<i>quan</i>) as a Metaphor for Action in Early Chinese Texts",
+  "crossref_year": 2005
+ },
+ {
+  "key": "vankleef2004",
+  "doi": "10.1037/0022-3514.86.1.57",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "The Interpersonal Effects of Anger and Happiness in Negotiations.",
+  "crossref_year": 2004
+ },
+ {
+  "key": "vankleef2009",
+  "doi": "10.1111/j.1467-8721.2009.01633.x",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "How Emotions Regulate Social Life",
+  "crossref_year": 2009
+ },
+ {
+  "key": "vayrynen2006",
+  "doi": "10.1086/505232",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Moral Generalism: Enjoy in Moderation",
+  "crossref_year": 2006
+ },
+ {
+  "key": "vecchio1987",
+  "doi": "10.1037/0021-9010.72.3.444",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Situational Leadership Theory: An examination of a prescriptive theory.",
+  "crossref_year": 1987
+ },
+ {
+  "key": "vygotsky1978",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "wang2020",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "wang2021",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "wegner1987",
+  "doi": "10.1007/978-1-4612-4634-3_9",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Transactive Memory: A Contemporary Analysis of the Group Mind",
+  "crossref_year": 1987
+ },
+ {
+  "key": "wegner1991",
+  "doi": "10.1037/0022-3514.61.6.923",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Transactive memory in close relationships.",
+  "crossref_year": 1991
+ },
+ {
+  "key": "weitenberg2019",
+  "doi": "10.1109/TAC.2018.2884650",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Robust Decentralized Secondary Frequency Control in Power Systems: Merits and Tradeoffs",
+  "crossref_year": 2019
+ },
+ {
+  "key": "whiteman2011",
+  "doi": "10.1111/j.1756-2589.2011.00087.x",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Theoretical Perspectives on Sibling Relationships",
+  "crossref_year": 2011
+ },
+ {
+  "key": "wiener1948",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "will2008",
+  "status": "NO_DOI"
+ },
+ {
+  "key": "wolpert2001",
+  "doi": "10.1142/S0219525901000188",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "OPTIMAL PAYOFF FUNCTIONS FOR MEMBERS OF COLLECTIVES",
+  "crossref_year": 2001
+ },
+ {
+  "key": "wood1975",
+  "doi": "10.1111/j.2044-8295.1975.tb01454.x",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "A STUDY OF ASSISTED PROBLEM\u2010SOLVING",
+  "crossref_year": 1975
+ },
+ {
+  "key": "wood1976",
+  "doi": "10.1111/j.1469-7610.1976.tb00381.x",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "THE ROLE OF TUTORING IN PROBLEM SOLVING\n                    <sup>*</sup>",
+  "crossref_year": 1976
+ },
+ {
+  "key": "wood1978",
+  "doi": "10.1177/016502547800100203",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "An Experimental Evaluation of Four Face-to-Face Teaching Strategies",
+  "crossref_year": 1978
+ },
+ {
+  "key": "yeager2014",
+  "doi": "10.1037/a0033906",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Breaking the cycle of mistrust: Wise interventions to provide critical feedback across the racial divide.",
+  "crossref_year": 2014
+ },
+ {
+  "key": "zaccaro2001",
+  "doi": "10.1016/S1048-9843(01)00093-5",
+  "status": "OK",
+  "issues": [],
+  "crossref_title": "Team leadership",
+  "crossref_year": 2001
+ },
+ {
+  "key": "zinkevich2003",
+  "status": "NO_DOI"
+ }
+]

@@ -83,6 +83,13 @@ for l in lines:
 # persistent corrections found by the integrity checks
 FIX = {'besbes2014': (r'https://proceedings\.neurips\.cc/\S+?(?=[}\s]|$)',
                       'https://proceedings.neurips.cc/paper_files/paper/2014/hash/91ba7292e5388b90b58d0b839a7f19ec-Abstract.html')}
+# strip a verification note that was left in one APA line
+if 'kassin2010' in entries:
+    for f in ('raw', 'text'):
+        t = entries['kassin2010'][f]
+        cut = t.find(' Crossref lists')
+        if cut > 0:
+            entries['kassin2010'][f] = t[:cut]
 for k, (pat, url) in FIX.items():
     if k in entries:
         entries[k]['raw'] = re.sub(pat, url, entries[k]['raw'])
