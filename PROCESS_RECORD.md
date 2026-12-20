@@ -22,4 +22,4 @@
 - Several model choices (trust form, over-support cost) remain assumptions; the paper exposes rather than resolves them.
 - Not yet done: DOI for the code release; human peer review.
 
-Full records: `pipeline/stage1` … `pipeline/stage4_5`.
+Full records: `review-record/`.
