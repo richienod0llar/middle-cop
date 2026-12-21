@@ -37,7 +37,7 @@ and BibTeX); locally it is built with Tectonic.
 | 6 | Figures as separate PNG files, 400–800 px, captions not in the images | Done (`figures.zip`) |
 | 7 | Anonymised copy for review | Done (`\reviewcopy{true}`; the repository link is replaced by a placeholder) |
 | 8 | Model code in CoMSES Net with a reviewer link in the paper | **You:** upload `middle-cop-comses.zip`, then send me the reviewer link and I will put it in the paper |
-| 9 | Title, author, affiliation, postal and e-mail address | Affiliation "Independent researcher"; e-mail in the paper (shown only in the full copy). **You:** postal address on the form |
+| 9 | Title, author, affiliation, postal and e-mail address | Affiliation LMU Munich; e-mail in the paper (shown only in the full copy). **You:** postal address on the form |
 | 10 | Biographical note of about 100 words | Draft below (from your website); check it |
 | 11 | Normal length 5,000–8,000 words plus attachments | Done: about 8,350 words including tables and captions, about 7,700 of running text; see "Length" |
 | 12 | Not published or under review elsewhere | Tick on the form (true as of now) |
@@ -57,26 +57,26 @@ changed. The pre-cut version is in the git history.
 
 - **Title:** Will the Real Cop Please Stand Up? A Formal and Agent-Based Theory of the Middle Cop
 - **Author:** Rudraksha Samdhani
-- **Affiliation:** Independent researcher
+- **Affiliation:** Ludwig-Maximilians-Universität München (LMU Munich), Germany
 - **Postal address:** [to be added on the form; Munich, Germany]
-- **E-mail:** rudraksha.samdhani@cdtm.com
+- **E-mail:** rudraksha.samdhani@campus.lmu.de
 - **Keywords:** as in item 3
 - **Abstract:** copy from `main.tex`; the PDF shows the numbers filled in
 
-### Biographical note (draft, 90 words)
+### Biographical note (draft, 83 words)
 
-> Rudraksha Samdhani is an independent researcher based in Munich, Germany. He
-> holds a BSc in Computer Science and Statistics from LMU Munich, where he is
-> now completing an MSc in Data Science. His interests lie in mathematics,
-> statistics and optimisation, and he has done research on Bayesian
-> optimisation and on exploring the latent space of generative adversarial
-> networks. This article, written outside any institution, applies these tools
-> to a social question: how people divide supportive and demanding roles among
-> themselves, and when adapting to others helps or harms. Contact:
-> rudraksha.samdhani@cdtm.com.
+> Rudraksha Samdhani is an MSc student in Data Science at
+> Ludwig-Maximilians-Universität München (LMU Munich), Germany, where he also
+> completed a BSc in Computer Science and Statistics. His interests lie in
+> mathematics, statistics and optimisation, and he has done research on
+> Bayesian optimisation and on exploring the latent space of generative
+> adversarial networks. This article, an independent project, applies these
+> tools to a social question: how people divide supportive and demanding roles
+> among themselves, and when adapting to others helps or harms. Contact:
+> rudraksha.samdhani@campus.lmu.de.
 
-Facts taken from richienod0llar.com (education, Munich, research topics, e-mail,
-and "he" as the site uses it). Change anything that is out of date.
+Education and research topics are from richienod0llar.com, as is "he", the
+pronoun the site uses. Change anything that is out of date.
 
 ### Short cover note (optional, for the comments field)
 

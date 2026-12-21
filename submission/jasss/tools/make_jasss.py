@@ -157,8 +157,8 @@ out = r"""% JASSS version of "Will the Real Cop Please Stand Up?"
 \reviewcopy{true}
 
 \author[1]{Rudraksha Samdhani}
-\affil[1]{Independent researcher}
-\email{rudraksha.samdhani@cdtm.com}
+\affil[1]{Ludwig-Maximilians-Universit\"at M\"unchen (LMU Munich), Germany}
+\email{rudraksha.samdhani@campus.lmu.de}
 
 % Local builds with XeTeX (tectonic): keep Source Sans Pro, which the class loads in TU
 % encoding under XeTeX before switching to T1. No effect under pdfLaTeX.
