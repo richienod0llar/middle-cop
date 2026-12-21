@@ -1,5 +1,5 @@
-// Render page 1 of a PDF figure as a PNG of a given pixel width on white (macOS, PDFKit).
-// swift tools/pdf2png.swift in.pdf out.png 800
+// Render page 1 of a PDF figure as a PNG or JPG (by extension) of a given pixel width on white (macOS, PDFKit).
+// swift tools/pdf2png.swift in.pdf out.png 800   |   swift tools/pdf2png.swift in.pdf out.jpg 600
 import PDFKit
 import AppKit
 let a = CommandLine.arguments
@@ -19,5 +19,8 @@ cg.scaleBy(x: CGFloat(w) / box.width, y: CGFloat(h) / box.height)
 cg.translateBy(x: -box.minX, y: -box.minY)
 page.draw(with: .cropBox, to: cg)
 NSGraphicsContext.restoreGraphicsState()
-try! rep.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: a[2]))
+let jpg = a[2].lowercased().hasSuffix(".jpg")
+let data = jpg ? rep.representation(using: .jpeg, properties: [.compressionFactor: 0.92])!
+              : rep.representation(using: .png, properties: [:])!
+try! data.write(to: URL(fileURLWithPath: a[2]))
 print(a[2], w, "x", h)

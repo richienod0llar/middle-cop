@@ -7,7 +7,8 @@ Social Simulation* (JASSS). Web form: http://www.epress.ac.uk/JASSS/webforms/aut
 
 | File | What it is |
 |---|---|
-| `jasss/main.pdf` | **Anonymised review copy: upload this** |
+| `jasss/jasss-submission.zip` | **Upload this**: anonymised PDF, full PDF, figures (JPG, 600 px) and LaTeX source in one archive, as the form asks. Answers for each form field: `FORM_ANSWERS.md` |
+| `jasss/main.pdf` | Anonymised review copy (inside the zip as `middle-cop_anonymised.pdf`) |
 | `jasss/main_full.pdf` | Same text with author, affiliation and repository link, for checking |
 | `jasss/main.tex`, `references.bib`, `numbers.tex`, `JASSS.cls`, `jasss.bst`, `figures/` | LaTeX source in the JASSS 0.6 template (send if asked, or after acceptance) |
 | `jasss/figures.zip` | The four figures as separate PNG files, 800 px wide, no captions in the images |
