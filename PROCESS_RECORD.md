@@ -15,6 +15,7 @@
 6. **Re-review** — found that headline fragile too; author chose to reframe around conditions ("neither wins in general").
 7. **Revision 2** — contingent trust, noise to 0.6, fine grid, re-tuned global analysis, direct crowd test.
 8. **Final integrity (4.5)** — 3 rounds to PASS: 174 references verified, every citation and number checked, proofs re-derived, reproduction byte-identical.
+9. **JASSS formatting** — converted to the JASSS template; main text cut from ~11,400 to ~8,000 words at the author's request by deleting text and moving material to appendices (no proposition or number changed); the cut was checked against the audited version by a separate agent.
 
 ## Honest self-assessment
 - The AI twice overstated results (first "fixed stance wins", then "rule wins"); independent checks caught both. Treat single-run AI conclusions with caution.

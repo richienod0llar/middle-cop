@@ -31,6 +31,8 @@ RENAME = {
     '\\section{Proofs}': '\\section{Appendix A: Proofs}',
     '\\section{ODD description of the agent-based model}':
         '\\section{Appendix B: ODD Description of the Agent-Based Model}',
+    '\\section{Neighbouring constructs and further robustness results}':
+        '\\section{Appendix C: Neighbouring Constructs and Further Robustness Results}',
 }
 for a, b in RENAME.items():
     assert a in main, a
@@ -56,6 +58,8 @@ def name_ref(m):
         return 'Appendix A'
     if key == 'app:odd':
         return 'Appendix B'
+    if key == 'app:extra':
+        return 'Appendix C'
     before = main_text[max(0, m.start() - 3):m.start()]
     start = (m.start() == 0 or before.endswith('\n') or re.search(r'[.!?]\s$', before)
              or before.endswith('& ') or before.endswith('\n\n'))
@@ -116,13 +120,16 @@ for part in (pre_decl, proofs, odd):
     assert 'Samdhani' not in part and 'richienod0llar' not in part
 
 # ---------------------------------------------------------- figures
-for f in ('abm_fronts', 'abm_map', 'abm_multi', 'verification'):
-    pre_decl = pre_decl.replace(f'figures/{f}.pdf', f'figures/{f}.png').replace(
-        f'{{figures/{f}}}', f'{{figures/{f}.png}}')
+def png(t):
+    for f in ('abm_fronts', 'abm_map', 'abm_multi', 'verification'):
+        t = t.replace(f'figures/{f}.pdf', f'figures/{f}.png')
+    return t.replace('\\footnotesize', '\\scriptsize')
+
+
+pre_decl, proofs, odd = png(pre_decl), png(proofs), png(odd)
 
 # ---------------------------------------------------------- tables
 # The class redefines \footnotesize as \normalsize; keep table notes small.
-pre_decl = pre_decl.replace('\\footnotesize', '\\scriptsize')
 
 # ---------------------------------------------------------- assemble
 odd = odd.replace('\\input{references.tex}', '').rstrip()
@@ -151,7 +158,7 @@ out = r"""% JASSS version of "Will the Real Cop Please Stand Up?"
 
 \author[1]{Rudraksha Samdhani}
 \affil[1]{Independent researcher}
-\email{[e-mail address to be added]}
+\email{rudraksha.samdhani@cdtm.com}
 
 % Local builds with XeTeX (tectonic): keep Source Sans Pro, which the class loads in TU
 % encoding under XeTeX before switching to T1. No effect under pdfLaTeX.

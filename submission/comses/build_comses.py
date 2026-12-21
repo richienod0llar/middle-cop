@@ -19,6 +19,7 @@ HERE = ROOT / 'submission/comses'
 tex = (ROOT / 'paper/main.tex').read_text()
 odd = tex.split('\\section{ODD description of the agent-based model}', 1)[1]
 odd = odd.split('\\input{references.tex}', 1)[0]
+odd = odd.split('\\section{Neighbouring constructs', 1)[0]
 macros = dict(re.findall(r'\\newcommand\{\\(\w+)\}\{([^}]*)\}', (ROOT / 'paper/numbers.tex').read_text()))
 odd = re.sub(r'\\label\{[^}]*\}', '', odd)
 odd = re.sub(r'^%.*\n', '', odd, flags=re.M)
