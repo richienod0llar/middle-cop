@@ -36,7 +36,7 @@ and BibTeX); locally it is built with Tectonic.
 | 5 | BibTeX with `jasss.bst`, `.bib` file supplied, DOI and URL fields | Done (174 entries) |
 | 6 | Figures as separate PNG files, 400–800 px, captions not in the images | Done (`figures.zip`) |
 | 7 | Anonymised copy for review | Done (`\reviewcopy{true}`; the repository link is replaced by a placeholder) |
-| 8 | Model code in CoMSES Net with a reviewer link in the paper | **You:** upload `middle-cop-comses.zip`, then send me the reviewer link and I will put it in the paper |
+| 8 | Model code in CoMSES Net with a link in the paper | Done: https://www.comses.net/codebases/dbdd5c80-cd56-4d42-b7cd-c5a96c9ff8c3/releases/1.0.0/ (in the Declarations of both copies; the GitHub link is withheld in the review copy) |
 | 9 | Title, author, affiliation, postal and e-mail address | Affiliation LMU Munich; e-mail in the paper (shown only in the full copy). **You:** postal address on the form |
 | 10 | Biographical note of about 100 words | Draft below (from your website); check it |
 | 11 | Normal length 5,000–8,000 words plus attachments | Done: about 8,350 words including tables and captions, about 7,700 of running text; see "Length" |

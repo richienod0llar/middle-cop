@@ -103,8 +103,11 @@ where the AI overstated results and how that was caught.
 ## Citation
 
 Samdhani, R. (2026). *Will the Real Cop Please Stand Up? A Formal and
-Agent-Based Theory of the Middle Cop*. Manuscript. A DOI for the archived code
-release will be added here.
+Agent-Based Theory of the Middle Cop*. Manuscript.
+
+Model: Samdhani, R. (2026, December 21). *A Formal and Agent-Based Theory of the
+Middle Cop* (Version 1.0.0). CoMSES Computational Model Library.
+https://www.comses.net/codebases/dbdd5c80-cd56-4d42-b7cd-c5a96c9ff8c3/releases/1.0.0/
 
 ## License
 

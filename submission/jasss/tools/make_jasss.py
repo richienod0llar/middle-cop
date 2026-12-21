@@ -111,7 +111,7 @@ assert '[label=' not in pre_decl
 # ------------------------------------------------- anonymised review copy
 REPO = '\\url{https://github.com/richienod0llar/middle-cop}'
 assert REPO in decl
-decl = decl.replace(REPO, '\\ifreview{[CoMSES Net reviewer link to be added]}{' + REPO + '}')
+decl = decl.replace(REPO, '\\ifreview{[repository link withheld for review]}{' + REPO + '}')
 CREDIT = 'Rudraksha Samdhani: conceptualisation'
 assert CREDIT in decl
 decl = decl.replace(CREDIT, '\\ifreview{The author}{Rudraksha Samdhani}: conceptualisation')
